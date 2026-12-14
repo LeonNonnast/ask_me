@@ -161,7 +161,7 @@ func (s *Server) handle(c *call, raw json.RawMessage) (response, bool) {
 	if err := json.Unmarshal(raw, &req); err != nil {
 		return response{JSONRPC: "2.0", ID: json.RawMessage("null"), Error: &rpcError{codeParse, "kein gültiges JSON"}}, true
 	}
-	if len(req.ID) == 0 || string(req.ID) == "null" {
+	if len(req.ID) == 0 || string(req.ID) == "null" || req.Method == "" && (bytes.Contains(raw, []byte(`"result"`)) || bytes.Contains(raw, []byte(`"error"`))) {
 		// Benachrichtigung (notifications/initialized, cancelled …) oder Antwort des Clients
 		return response{}, false
 	}
@@ -278,7 +278,7 @@ func (s *Server) baseURL(r *http.Request) string {
 	scheme := "https"
 	if p := r.Header.Get("X-Forwarded-Proto"); p != "" {
 		scheme = strings.TrimSpace(strings.Split(p, ",")[0])
-	} else if r.TLS == nil && strings.HasPrefix(r.Host, "localhost") || strings.HasPrefix(r.Host, "127.0.0.1") {
+	} else if r.TLS == nil && (strings.HasPrefix(r.Host, "localhost") || strings.HasPrefix(r.Host, "127.0.0.1")) {
 		scheme = "http"
 	}
 	return fmt.Sprintf("%s://%s", scheme, r.Host)

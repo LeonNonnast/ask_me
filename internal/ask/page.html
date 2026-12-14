@@ -659,14 +659,14 @@ html.in-app .error-box { margin-top: 32px; }
   }
   function rangeBounds(q) {
     var step = typeof q.step === 'number' && q.step > 0 ? q.step : 1;
-    var dec = (String(step).split('.')[1] || '').length;
-    return { min: q.min, max: q.max, step: step, dec: dec, unit: str(q.unit).trim() };
+    return { min: q.min, max: q.max, step: step, unit: str(q.unit).trim() };
   }
   function snap(r, v) {
     v = Math.min(r.max, Math.max(r.min, Number(v)));
     var n = Math.round((v - r.min) / r.step);
-    var out = Number((r.min + n * r.step).toFixed(r.dec));
-    return out > r.max ? Number((out - r.step).toFixed(r.dec)) : out;
+    // auf 10 Stellen runden: entfernt Gleitkomma-Reste, ohne vom Raster ab min abzuweichen
+    var out = Number((r.min + n * r.step).toFixed(10));
+    return out > r.max + 1e-9 ? Number((out - r.step).toFixed(10)) : out;
   }
   function fmtNum(n) { return String(n).replace('.', ','); }
   function rangeLabel(q, v) {
@@ -1095,7 +1095,7 @@ html.in-app .error-box { margin-top: 32px; }
   function renderRange(q, titleId) {
     var a = ans(q);
     var r = rangeBounds(q);
-    var cur = isObj(a.range) ? a.range : { from: r.min, to: r.max };
+    var cur = isObj(a.range) ? a.range : { from: r.min, to: snap(r, r.max) };
     var out = h('div', { class: 'range-value', 'aria-live': 'polite', text: isObj(a.range) ? rangeLabel(q, a.range) : '–' });
     var rows = [];
     function row(key, label) {
@@ -1114,8 +1114,8 @@ html.in-app .error-box { margin-top: 32px; }
         changed(q);
       }
       slider.addEventListener('input', function () { set(slider.value, null); });
+      // erst bei change übernehmen: sonst klemmt „2“ auf dem Weg zu „25“ schon auf min
       num.addEventListener('change', function () { set(num.value, null); });
-      num.addEventListener('input', function () { set(num.value, num); });
       rows.push({ key: key, slider: slider, num: num });
       return h('div', { class: 'range-row' }, [h('label', { text: label }), slider, h('span', null, [num, r.unit ? h('span', { class: 'range-unit', text: ' ' + r.unit }) : null])]);
     }
@@ -1549,7 +1549,7 @@ html.in-app .error-box { margin-top: 32px; }
           bridge.input(isObj(params.arguments) ? params.arguments.questionnaire : undefined);
           break;
         case 'ui/notifications/tool-result':
-          if (params.isError) { bridge.failed(params); break; }
+          if (params.isError) { bridge.failed(params, true); break; }
           var meta = isObj(params._meta) ? params._meta : {};
           if (meta['ask-me/questionnaire']) bridge.input(meta['ask-me/questionnaire']);
           break;
@@ -1570,8 +1570,8 @@ html.in-app .error-box { margin-top: 32px; }
       CRC = crc32hex(raw);
       boot(raw);
     },
-    failed: function (result) {
-      if (bridge.started) return;
+    failed: function (result, force) {
+      if (bridge.started && !force) return;
       bridge.started = true;
       var text = (Array.isArray(result.content) ? result.content : []).map(function (c) { return isObj(c) ? str(c.text) : ''; }).join('\n');
       fail(userError('Der Fragebogen enthält Fehler.', text || 'Der Server hat den Fragebogen abgelehnt.'));

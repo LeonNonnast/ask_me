@@ -239,7 +239,7 @@ func (s *Server) toolAsk(c *call, args map[string]json.RawMessage) map[string]an
 
 	var text string
 	switch {
-	case delivery == "link" || (delivery == "auto" && c.ui == uiNo):
+	case delivery == "link":
 		text = fmt.Sprintf("Gib dem Menschen diesen Link zum Fragebogen „%s“ (%d Fragen), vollständig und unverändert:\n\n%s\n\n"+
 			"Der Fragebogen steht im Teil nach „#“; der Browser schickt ihn nie an den Server. "+
 			"Nach dem Absenden kopiert der Mensch einen Antwortblock (leno.ask.answers/1) in den Chat. "+
@@ -248,7 +248,7 @@ func (s *Server) toolAsk(c *call, args map[string]json.RawMessage) map[string]an
 		text = fmt.Sprintf("Der Fragebogen „%s“ (%d Fragen) wird dem Menschen jetzt im Chat als Formular angezeigt. "+
 			"Warte auf die Antworten: Sie kommen als nächste Nachricht des Menschen (leno.ask.answers/1). Stelle die Fragen nicht noch einmal im Text. "+
 			"Sagt der Mensch, dass kein Formular erscheint, rufe ask erneut mit delivery \"link\" auf.", form.Title, n)
-	default: // Fähigkeit unbekannt: beides nennen
+	default: // Fähigkeit unbekannt oder nicht gemeldet: beides nennen; der Host zeigt die App trotzdem, wenn er kann
 		text = fmt.Sprintf("Der Fragebogen „%s“ (%d Fragen) ist gültig. Zeigt dein Client Oberflächen (MCP Apps), sieht der Mensch ihn jetzt als Formular im Chat, "+
 			"und die Antworten kommen als nächste Nachricht (leno.ask.answers/1). Sonst gib dem Menschen diesen Link, vollständig und unverändert:\n\n%s\n\n"+
 			"Nach dem Absenden fügt der Mensch einen Antwortblock in den Chat ein; prüfen mit ask_check_answers.", form.Title, n, link)

@@ -113,7 +113,7 @@ func TestAskDelivery(t *testing.T) {
 		t.Error("Fragebogen fehlt in _meta")
 	}
 	r = callAsk(t, s, "plain.x", map[string]any{"questionnaire": q})
-	if !strings.Contains(text(r), "https://ask.example/ask#v1.") {
+	if !strings.Contains(text(r), "https://ask.example/ask#v1.") || !strings.Contains(text(r), "MCP Apps") {
 		t.Errorf("Link-Weg: %s", text(r))
 	}
 	r = callAsk(t, s, "app.x", map[string]any{"questionnaire": q, "delivery": "link"})
