@@ -1,0 +1,44 @@
+{{define "content"}}
+<p class="eyebrow">Vertrauen und Sicherheit</p>
+<h1>Was wir sehen – und was nicht</h1>
+<p class="lead">ask me ist so gebaut, dass wir deine Antworten nicht sehen können, statt nur zu versprechen, dass wir es nicht tun.</p>
+
+<h2>Auf einen Blick</h2>
+<table>
+<thead><tr><th>Was</th><th>Erreicht unseren Server?</th><th>Gespeichert?</th></tr></thead>
+<tbody>
+<tr><td>Deine Antworten im Chat-Formular</td><td>Nein</td><td>Nein</td></tr>
+<tr><td>Deine Antworten über den Link</td><td>Nein (nur wenn der Agent sie mit <code>ask_check_answers</code> prüft, kurz zur Prüfung)</td><td>Nein</td></tr>
+<tr><td>Fragen des Agenten</td><td>Ja, kurz zur Prüfung beim Aufruf von <code>ask</code></td><td>Nein</td></tr>
+<tr><td>Fragebogen im Link</td><td>Nein, er steht hinter „#“</td><td>Nein</td></tr>
+<tr><td>Methode, Pfad, Status, Dauer einer Anfrage</td><td>Ja</td><td>im Log der Plattform</td></tr>
+<tr><td>IP-Adresse</td><td>Ja, technisch nötig</td><td>nicht von uns; Railway protokolliert sie (siehe <a href="/datenschutz">Datenschutz</a>)</td></tr>
+</tbody>
+</table>
+
+<h2>Wie das technisch sichergestellt ist</h2>
+<ul class="rows">
+<li><strong>Das Formular darf nicht ins Netz</strong><p>Die Oberfläche im Chat erklärt keine einzige Ausnahme in ihrer Content Security Policy (<code>connectDomains</code> und <code>resourceDomains</code> sind leer). Die Seite für den Link sendet <code>connect-src 'none'</code>. Ein Test im Code prüft, dass die Seite weder <code>fetch</code> noch externe Adressen enthält.</p></li>
+<li><strong>Antworten laufen über deinen Client</strong><p>Das Formular übergibt die Antworten per <code>ui/message</code> an Claude bzw. deinen Client. Über den Link kopierst du sie selbst und siehst genau, was du weitergibst.</p></li>
+<li><strong>Der Server ist zustandslos</strong><p>Keine Datenbank, keine Dateien, keine Sitzungen. Ob dein Client Formulare kann, steht in einer Kennung, die dein Client selbst mitschickt. Ein Neustart verliert nichts, weil es nichts zu verlieren gibt.</p></li>
+<li><strong>Keine Inhalte in Logs</strong><p>Der Dienst schreibt je Anfrage nur Methode, Pfad, Status und Dauer. Gegen Missbrauch zählt er Anfragen je IP-Adresse eine Minute lang im Arbeitsspeicher.</p></li>
+<li><strong>Keine Konten, keine Cookies, keine Fremdinhalte</strong><p>Keine Anmeldung, keine Analyse, keine Schriften oder Skripte von fremden Servern.</p></li>
+</ul>
+
+<h2>Prüf es selbst</h2>
+<ol class="steps">
+<li>Lies den Code: <a href="{{.Repo}}">{{.Repo}}</a>. Die Seite liegt in <code>internal/ask/page.html</code>, der Server in <code>internal/mcp</code>.</li>
+<li>Öffne die Entwicklerwerkzeuge deines Browsers auf der <a href="{{.Example}}">Beispielseite</a>. Beim Absenden entsteht keine einzige Netzwerkanfrage.</li>
+<li>Betreibe ask me selbst. Es ist ein Go-Programm ohne Abhängigkeiten (<a href="/docs#selbst">Anleitung</a>).</li>
+</ol>
+
+<h2>Was wir nicht versprechen</h2>
+<ul>
+<li>Die Fragen sehen wir beim Aufruf von <code>ask</code> im Klartext, weil wir sie prüfen. Schreib keine Geheimnisse in Fragebögen.</li>
+<li>Was dein Client und der Anbieter deines Sprachmodells mit Fragen und Antworten tun, liegt außerhalb von ask me. Es gilt deren Datenschutzerklärung.</li>
+<li>Der Betrieb läuft bei Railway (Rechenzentrum in Amsterdam, Anbieter mit Sitz in den USA).</li>
+</ul>
+
+<h2>Sicherheitslücke gefunden?</h2>
+<p>Bitte schreib an <a href="mailto:{{.Email}}">{{.Email}}</a> statt eines öffentlichen Issues. Wir antworten so schnell wie möglich und nennen dich auf Wunsch.</p>
+{{end}}

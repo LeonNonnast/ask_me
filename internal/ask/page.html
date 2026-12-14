@@ -33,7 +33,7 @@
   --ease: cubic-bezier(.2, .7, .2, 1);
   --t: 180ms;
   color-scheme: light;
-  font-family: "Iowan Old Style", "Charter", "Georgia", serif;
+  font-family: "Newsreader", "Iowan Old Style", "Charter", Georgia, serif;
 }
 @media (prefers-color-scheme: dark) {
 :root:not([data-theme="light"]) {
@@ -380,12 +380,15 @@ dl.terms dd { margin: 2px 0 0; color: var(--muted); }
 .flash { animation: flash 1.2s var(--ease); border-radius: 8px; }
 @keyframes flash { 0% { background: var(--accent-soft); } 100% { background: transparent; } }
 </style>
+<style id="fonts">
+/*__ASK_FONTS__*/
+</style>
 <style id="calm">
 body { font-size: 17px; line-height: 1.6; }
 .top, .nav { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--bg); }
 .brand-mark { display: none; }
 .brand-title, .progress-meta, .link-btn, .kbd-hint, .tag, .badge, .key, .btn, .hint-small, .facts, .dot-label, .scale-ends, .review-q, .json-head span, .card-cons, .sum-path {
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 .brand-title { font-weight: 500; color: var(--muted); }
 .bar { height: 2px; border-radius: 0; background: var(--border); }
@@ -429,10 +432,10 @@ details.note summary { color: var(--muted); font-weight: 400; font-style: italic
 .btn-ghost { border-color: var(--border-strong); }
 
 .panel { background: transparent; border: 0; border-top: 1px solid var(--border); border-radius: 0; padding: 16px 0 0; }
-.panel h2 { font-family: system-ui, sans-serif; font-size: 13px; font-weight: 500; }
-.steps-list .num { background: transparent; color: var(--muted); width: auto; font-weight: 400; font-family: system-ui, sans-serif; }
+.panel h2 { font-family: "Inter", system-ui, sans-serif; font-size: 13px; font-weight: 500; }
+.steps-list .num { background: transparent; color: var(--muted); width: auto; font-weight: 400; font-family: "Inter", system-ui, sans-serif; }
 .steps-list .num { display: inline-block; min-width: 1.2em; height: auto; }
-.review-group h2 { text-transform: none; letter-spacing: 0; font-family: system-ui, sans-serif; font-weight: 500; font-size: 13px; }
+.review-group h2 { text-transform: none; letter-spacing: 0; font-family: "Inter", system-ui, sans-serif; font-weight: 500; font-size: 13px; }
 .review-list { border-radius: 0; border-width: 1px 0; background: transparent; }
 .review-a { font-weight: 500; }
 .done-icon { width: 56px; height: 56px; background: transparent; border: 1px solid var(--border-strong); color: var(--text); }

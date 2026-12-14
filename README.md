@@ -2,14 +2,14 @@
 
 Ein offener MCP-Connector, mit dem dein Agent dir Fragen in Ruhe stellt: eine Frage je Seite, Hintergrund hinter „?“, Übersicht vor dem Absenden. Die Antworten landen als Nachricht im Chat. Der Server speichert nichts, kennt keine Konten und sieht die Antworten nicht.
 
-Gehostet: https://ask-me-production-9a1ea377.up.railway.app · Konzept: [CONCEPT.md](CONCEPT.md) · Entscheidungen: [docs/adr](docs/adr)
+Gehostet: https://ask.nonnast.dev · Konzept: [CONCEPT.md](CONCEPT.md) · Entscheidungen: [docs/adr](docs/adr)
 
 ## Einrichten in Claude
 
 *Einstellungen → Connectors → Eigenen Connector hinzufügen*, Adresse:
 
 ```
-https://ask-me-production-9a1ea377.up.railway.app/mcp
+https://ask.nonnast.dev/mcp
 ```
 
 Keine Anmeldung. Danach nutzt der Agent das Werkzeug `ask`.
@@ -30,7 +30,7 @@ Fragearten: `single`, `multi`, `line`, `text`, `confirm`, `scale`, `range` (von�
 - **Im Chat (MCP App):** Das Formular schickt die Antworten per `ui/message` als deine Nachricht in den Chat. Die Seite hat keinen Netzzugriff, auch nicht zu diesem Server.
 - **Per Link:** `/ask#v1.…` – der Fragebogen steht hinter „#“, und diesen Teil schickt der Browser nie an einen Server. Nach dem Absenden kopierst du einen Antwortblock in den Chat.
 
-Was protokolliert wird und was nicht: [/datenschutz](internal/web/privacy.html).
+Was protokolliert wird und was nicht: [Vertrauen und Sicherheit](https://ask.nonnast.dev/vertrauen), [Datenschutz](https://ask.nonnast.dev/datenschutz).
 
 ## Selbst betreiben
 

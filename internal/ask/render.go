@@ -33,7 +33,11 @@ func Page(mode string) ([]byte, error) {
 	if n := bytes.Count(page, []byte(modePlaceholder)); n != 1 {
 		return nil, fmt.Errorf("Seite enthält den Platzhalter %s %d-mal statt einmal", modePlaceholder, n)
 	}
-	return bytes.Replace(page, []byte(modePlaceholder), []byte(mode), 1), nil
+	if n := bytes.Count(page, []byte(fontsPlaceholder)); n != 1 {
+		return nil, fmt.Errorf("Seite enthält den Platzhalter %s %d-mal statt einmal", fontsPlaceholder, n)
+	}
+	p := bytes.Replace(page, []byte(modePlaceholder), []byte(mode), 1)
+	return bytes.Replace(p, []byte(fontsPlaceholder), []byte(pageFonts), 1), nil
 }
 
 // Raw ist der geprüfte Fragebogen als kompaktes JSON.

@@ -1,0 +1,64 @@
+{{define "content"}}
+<h1>Datenschutzerklärung</h1>
+<p class="meta">Stand: 14. Dezember 2026</p>
+<p>ask me ist ein kostenloser Dienst, mit dem KI-Assistenten Menschen Fragebögen zeigen. Er hat keine Konten und keine Datenbank. Diese Erklärung beschreibt, welche Daten dabei trotzdem verarbeitet werden.</p>
+
+<h2>1. Verantwortlicher</h2>
+<p>Leon Nonnast<br>Kreuzweg 3<br>27798 Hude<br>Deutschland<br>E-Mail: <a href="mailto:{{.Email}}">{{.Email}}</a></p>
+
+<h2>2. Welche Daten verarbeitet werden</h2>
+<h3>2.1 Beim Aufruf der Website und des Connectors</h3>
+<p>Beim Aufruf sendet Ihr Browser bzw. Ihr KI-Client automatisch technische Angaben an den Server. ask me selbst schreibt je Anfrage nur Zeitpunkt, Methode, Pfad (z. B. <code>POST /mcp</code>), Statuscode und Dauer in das Log der Plattform – keine Inhalte, keine IP-Adressen. Unser Hosting-Anbieter Railway (Abschnitt 4.1) protokolliert jedoch jede Anfrage mit:</p>
+<ul>
+<li>IP-Adresse des anfragenden Rechners</li>
+<li>Datum und Uhrzeit des Zugriffs</li>
+<li>aufgerufene Adresse, Anfragemethode und Statuscode</li>
+<li>Kennung des Browsers bzw. Clients (User-Agent)</li>
+<li>Dauer und Größe der Übertragung</li>
+</ul>
+<p>Um Missbrauch zu begrenzen, zählt ask me die Anfragen an <code>/mcp</code> je IP-Adresse. Die Zählung liegt nur im Arbeitsspeicher, gilt für ein Zeitfenster von einer Minute und wird danach verworfen.</p>
+<p>Zwecke: reibungsloser Verbindungsaufbau, Systemsicherheit und -stabilität, Abwehr von Missbrauch. Rechtsgrundlage ist Art. 6 Abs. 1 S. 1 lit. f DSGVO; unser berechtigtes Interesse folgt aus diesen Zwecken.</p>
+
+<h3>2.2 Fragebögen</h3>
+<p>Ruft Ihr KI-Assistent das Werkzeug <code>ask</code>, <code>ask_check</code> oder <code>ask_check_answers</code> auf, übermittelt Ihr Client den Fragebogen an ask me. Der Server prüft ihn im Arbeitsspeicher, antwortet sofort und speichert ihn nicht. Fragebögen können personenbezogene Daten enthalten, wenn Ihr Assistent sie hineinschreibt. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Bereitstellung des von Ihnen genutzten Dienstes).</p>
+
+<h3>2.3 Antworten</h3>
+<p>Beantworten Sie einen Fragebogen im Chat, übergibt das Formular Ihre Antworten direkt an Ihren KI-Client; ask me erhält sie nicht. Über den Link bleiben die Antworten in Ihrem Browser, bis Sie sie selbst kopieren. Nur wenn Ihr Assistent eingefügte Antworten mit <code>ask_check_answers</code> prüft, erhält ask me sie für diese Prüfung, ohne sie zu speichern (Art. 6 Abs. 1 lit. b DSGVO).</p>
+
+<h2>3. Cookies und lokaler Speicher</h2>
+<p>ask me setzt keine Cookies und nutzt keine Analyse- oder Werbedienste. Auf der Seite für den Link speichert Ihr Browser den Zwischenstand eines angefangenen Fragebogens im lokalen Speicher (localStorage), damit beim versehentlichen Schließen nichts verloren geht. Diese Daten verlassen Ihr Gerät nicht und werden nach dem Absenden oder Kopieren gelöscht. Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG, weil der Speicher für den von Ihnen gewünschten Dienst unbedingt erforderlich ist.</p>
+
+<h2>4. Empfänger</h2>
+<h3>4.1 Hosting</h3>
+<p>ask me wird bei Railway gehostet. Anbieter ist Railway Corporation, San Francisco, CA, USA. Der Dienst läuft in der Railway-Region <code>europe-west4</code> in einem Rechenzentrum in Amsterdam, Niederlande. Railway verarbeitet die in Abschnitt 2.1 genannten Daten als Auftragsverarbeiter. Die Verbindung ist mit TLS verschlüsselt. Railway stellt ein Data Processing Addendum mit den EU-Standardvertragsklauseln bereit:</p>
+<ul>
+<li><a href="https://railway.com/legal/dpa">https://railway.com/legal/dpa</a></li>
+<li><a href="https://railway.com/legal/privacy">https://railway.com/legal/privacy</a></li>
+</ul>
+<p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; wir haben ein berechtigtes Interesse an einem zuverlässigen Betrieb auf Servern in der EU.</p>
+<h3>4.2 KI-Assistenten</h3>
+<p>Fragebögen und Antworten laufen über den KI-Client, den Sie nutzen, etwa Claude von Anthropic. Dessen Anbieter verarbeitet diese Daten in eigener Verantwortung; es gilt dessen Datenschutzerklärung, z. B. <a href="https://www.anthropic.com/legal/privacy">https://www.anthropic.com/legal/privacy</a>. ask me übermittelt selbst keine Daten an KI-Anbieter.</p>
+
+<h2>5. Übermittlung in Drittländer</h2>
+<p>Die Verarbeitung erfolgt auf Servern in der Europäischen Union. Railway hat seinen Sitz in den USA, sodass ein Zugriff aus einem Drittland im Sinne der Art. 44 ff. DSGVO nicht vollständig ausgeschlossen werden kann, etwa bei Support. Für diesen Fall sieht das Data Processing Addendum von Railway die EU-Standardvertragsklauseln (Beschluss (EU) 2021/914) vor.</p>
+
+<h2>6. Speicherdauer</h2>
+<ul>
+<li><strong>Zugriffsprotokolle der Plattform:</strong> werden von Railway automatisch gelöscht, spätestens nach 30 Tagen.</li>
+<li><strong>Zählung je IP-Adresse:</strong> nur im Arbeitsspeicher, nach einer Minute verworfen.</li>
+<li><strong>Fragebögen und Antworten:</strong> werden nicht gespeichert.</li>
+<li><strong>Zwischenstand im Browser:</strong> bis zum Absenden oder bis Sie ihn im Browser löschen.</li>
+</ul>
+
+<h2>7. Ihre Rechte</h2>
+<p>Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Beschwerde bei einer Aufsichtsbehörde (Art. 77). Da ask me keine Daten speichert, die Ihnen zugeordnet werden können, wird eine Auskunft in der Regel ergeben, dass keine Daten vorliegen. Für Anfragen genügt eine E-Mail an die Adresse in Abschnitt 1.</p>
+
+<h2>8. Widerspruchsrecht</h2>
+<p>Soweit wir Daten auf Grundlage von Art. 6 Abs. 1 S. 1 lit. f DSGVO verarbeiten, können Sie gemäß Art. 21 DSGVO jederzeit Widerspruch einlegen.</p>
+
+<h2>9. Datensicherheit</h2>
+<p>Die Verbindung ist mit TLS verschlüsselt. Die Seiten laden keine Inhalte von fremden Servern; das Formular hat keinen Netzzugriff. Der Quellcode ist offen und prüfbar: <a href="{{.Repo}}">{{.Repo}}</a>. Mehr dazu unter <a href="/vertrauen">Vertrauen und Sicherheit</a>.</p>
+
+<h2>10. Änderungen</h2>
+<p>Durch die Weiterentwicklung von ask me oder geänderte Vorgaben kann es nötig werden, diese Erklärung anzupassen. Es gilt die jeweils hier veröffentlichte Fassung.</p>
+{{end}}
