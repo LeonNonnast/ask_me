@@ -26,6 +26,11 @@ tasks:
     duties: [code, docs, test]
     covers: [AC-06, AC-07]
     status: done
+  - id: T5
+    title: Startseite als Geschichte (GSAP, beim Scrollen), Texte für Nutzer, IT und Legal, eigene Schriften Newsreader und Inter ohne Drittanbieter
+    duties: [code, docs, test]
+    covers: [AC-06, AC-07]
+    status: done
 ---
 
 ## Bezug und Änderung

@@ -13,7 +13,7 @@ import (
 // Öffentliche Seiten nach dem Vorbild von taskflow-hub: Start, Doku,
 // Vertrauen, Impressum, Datenschutz, dazu Texte für Agenten (/start.md,
 // /llms.txt). Alles wird je Anfrage aus eingebetteten Vorlagen erzeugt,
-// ohne Skript und ohne fremde Inhalte.
+// ohne fremde Inhalte; Skript nur auf der Startseite, von hier.
 
 //go:embed site/*.html site/*.md site/*.txt
 var siteFS embed.FS
@@ -27,8 +27,13 @@ const (
 	Email    = "moin@nonnast.dev"
 )
 
-// sitePageCSP: keine Skripte, Bilder nur von hier, kein Einbetten.
-const sitePageCSP = "default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+// sitePageCSP: keine Skripte, Bilder und Schriften nur von hier, kein
+// Einbetten. Die Startseite darf zusätzlich Skripte von hier laden (die
+// Geschichte mit GSAP, static/story.js), aber keine Inline-Skripte.
+const (
+	sitePageCSP = "default-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+	homePageCSP = "default-src 'none'; script-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+)
 
 type page struct {
 	path, file, title, description string
@@ -107,7 +112,11 @@ func (s *site) register(mux *http.ServeMux) {
 			}
 			h := w.Header()
 			h.Set("Content-Type", "text/html; charset=utf-8")
-			h.Set("Content-Security-Policy", sitePageCSP)
+			if p.path == "/" {
+				h.Set("Content-Security-Policy", homePageCSP)
+			} else {
+				h.Set("Content-Security-Policy", sitePageCSP)
+			}
 			h.Set("Cache-Control", "public, max-age=300")
 			_, _ = w.Write(b.Bytes())
 		}
@@ -140,12 +149,21 @@ func (s *site) register(mux *http.ServeMux) {
 		w.Header().Set("Cache-Control", "public, max-age=300")
 		_, _ = w.Write([]byte(ask.SchemaText()))
 	})
-	mux.Handle("/static/", http.FileServer(http.FS(staticFS)))
+	static := http.FileServer(http.FS(staticFS))
+	fonts := http.StripPrefix("/static/", http.FileServer(http.FS(ask.Fonts)))
+	mux.HandleFunc("/static/", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Cache-Control", "public, max-age=86400")
+		static.ServeHTTP(w, r)
+	})
+	mux.HandleFunc("/static/fonts/", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Cache-Control", "public, max-age=604800")
+		fonts.ServeHTTP(w, r)
+	})
 }
 
 func (s *site) notFound(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	w.Header().Set("Content-Security-Policy", sitePageCSP)
 	w.WriteHeader(http.StatusNotFound)
-	_, _ = w.Write([]byte(`<!doctype html><html lang="de"><meta charset="utf-8"><title>Nicht gefunden – ask me</title><body style="font:17px/1.6 Georgia,serif;max-width:640px;margin:15vh auto;padding:0 20px;background:#f7f5f0;color:#2b2a27"><h1 style="font-weight:500">Diese Seite gibt es nicht.</h1><p><a href="/">Zur Startseite</a></p>`))
+	_, _ = w.Write([]byte(`<!doctype html><html lang="de"><meta charset="utf-8"><title>Nicht gefunden – ask me</title><body style="font:17px/1.6 system-ui,sans-serif;max-width:640px;margin:15vh auto;padding:0 20px;background:#f7f5f0;color:#2b2a27"><h1 style="font-weight:500">Diese Seite gibt es nicht.</h1><p><a href="/">Zur Startseite</a></p>`))
 }

@@ -19,14 +19,14 @@ func TestRoutes(t *testing.T) {
 		return w
 	}
 	w := get("/ask")
-	if w.Code != 200 || !strings.Contains(w.Body.String(), "var MODE = 'link';") || !strings.Contains(w.Header().Get("Content-Security-Policy"), "connect-src 'none'") {
+	if w.Code != 200 || !strings.Contains(w.Body.String(), "var MODE = 'link';") || !strings.Contains(w.Header().Get("Content-Security-Policy"), "connect-src 'none'") || !strings.Contains(w.Header().Get("Content-Security-Policy"), "font-src data:") {
 		t.Errorf("/ask: %d %q", w.Code, w.Header().Get("Content-Security-Policy"))
 	}
 	w = get("/")
 	if w.Code != 200 || !strings.Contains(w.Body.String(), "https://ask.example/mcp") || !strings.Contains(w.Body.String(), "/ask#v1.") {
 		t.Errorf("/: %d", w.Code)
 	}
-	for _, p := range []string{"/docs", "/vertrauen", "/impressum", "/datenschutz", "/healthz", "/start.md", "/llms.txt", "/robots.txt", "/schema.md", "/static/wizard.png"} {
+	for _, p := range []string{"/docs", "/vertrauen", "/impressum", "/datenschutz", "/healthz", "/start.md", "/llms.txt", "/robots.txt", "/schema.md", "/static/wizard.png", "/static/story.js", "/static/vendor/gsap.min.js", "/static/vendor/ScrollTrigger.min.js", "/static/fonts/newsreader.woff2", "/static/fonts/newsreader-italic.woff2", "/static/fonts/inter.woff2"} {
 		if w := get(p); w.Code != 200 {
 			t.Errorf("%s: %d", p, w.Code)
 		}
@@ -42,8 +42,21 @@ func TestRoutes(t *testing.T) {
 				t.Errorf("%s: Fußzeile ohne %s", p, want)
 			}
 		}
-		if strings.Contains(body, "<script") || strings.Contains(w.Header().Get("Content-Security-Policy"), "script-src") {
+		csp := w.Header().Get("Content-Security-Policy")
+		if p == "/" {
+			if !strings.Contains(csp, "script-src 'self';") || strings.Contains(body, "<script>") || strings.Count(body, "<script src=\"/static/") != strings.Count(body, "<script") {
+				t.Errorf("/: Skripte nur von hier und nicht inline (%q)", csp)
+			}
+		} else if strings.Contains(body, "<script") || strings.Contains(csp, "script-src") {
 			t.Errorf("%s: Seite mit Skript", p)
+		}
+		if !strings.Contains(csp, "font-src 'self'") {
+			t.Errorf("%s: Schriften nicht auf eigene Adresse beschränkt", p)
+		}
+		for _, bad := range []string{"fonts.googleapis", "fonts.gstatic", "cdn.", "unpkg", "jsdelivr", "<link rel=\"stylesheet\" href=\"http", " src=\"http"} {
+			if strings.Contains(body, bad) {
+				t.Errorf("%s: fremde Quelle %q", p, bad)
+			}
 		}
 	}
 	if w := get("/start.md"); !strings.Contains(w.Body.String(), "https://ask.example/mcp") {

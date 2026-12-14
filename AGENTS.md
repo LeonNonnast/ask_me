@@ -9,9 +9,9 @@ ask me ist ein öffentlicher, zustandsloser MCP-Connector: Ein Agent schickt ein
 | Ordner | Inhalt |
 | --- | --- |
 | `cmd/askme/` | Einstieg des Dienstes; liest `PORT`, `ASK_PUBLIC_URL`, `ASK_RATE_PER_MINUTE` |
-| `internal/ask/` | Prüfung von Fragebogen und Antworten (aus leno_plugin übernommen, um `range` erweitert), Link-Fragment, eingebettete Seite `page.html`, Schema-Text `schema.md`, Beispiel `example.json` |
+| `internal/ask/` | Prüfung von Fragebogen und Antworten (aus leno_plugin übernommen, um `range` erweitert), Link-Fragment, Schriften `fonts/` (Newsreader, Inter; die Website liefert sie aus, die Seite bettet sie ein), eingebettete Seite `page.html`, Schema-Text `schema.md`, Beispiel `example.json` |
 | `internal/mcp/` | MCP-Server (JSON-RPC 2.0 über Streamable HTTP, zustandslos) mit den Werkzeugen und der UI-Resource |
-| `internal/web/` | HTTP-Routen und öffentliche Seiten nach dem Vorbild von taskflow-hub: `/` (Start), `/docs`, `/vertrauen`, `/impressum`, `/datenschutz`, für Agenten `/start.md`, `/llms.txt`, `/schema.md`; Vorlagen in `site/`, Bild in `static/`; Ratenlimit |
+| `internal/web/` | HTTP-Routen und öffentliche Seiten nach dem Vorbild von taskflow-hub: `/` (Start), `/docs`, `/vertrauen`, `/impressum`, `/datenschutz`, für Agenten `/start.md`, `/llms.txt`, `/schema.md`; Vorlagen in `site/`, Bild, Geschichte der Startseite (`story.js`) und GSAP (`vendor/`, Herkunft in `vendor/README.md`) in `static/`; Ratenlimit |
 | `docs/` | `adr/` (Entscheidungen), `features/` (Verhalten und Akzeptanzkriterien), `intents/` (Vorhaben mit Tasks), Pfade in [leno.yaml](leno.yaml) |
 | `Dockerfile`, `railway.json` | Build und Betrieb auf Railway |
 
@@ -19,10 +19,11 @@ ask me ist ein öffentlicher, zustandsloser MCP-Connector: Ein Agent schickt ein
 
 - Ordner- und Dateinamen englisch, Inhalte deutsch.
 - Go nur mit der Standardbibliothek. Die Seite ist eine einzige HTML-Datei mit eigenem CSS und JS, ohne Netzzugriff (ein Test prüft das).
+- Nichts von fremden Servern: Schriften und Skripte liegen im Repo und kommen von der eigenen Adresse. Skript nur auf der Startseite, nie inline (Tests prüfen das).
 - Kein State beim Server: keine Datenbank, keine Konten, keine Inhalte in Logs. Wer davon abweichen will, braucht ein ADR.
 - Eine Information, ein Ort: verlinken statt kopieren. Das Schema beschreibt `internal/ask/schema.md`; Werkzeuge und Seiten verweisen darauf.
 - Änderungen an `internal/ask/` (Prüfung, Seite) möglichst auch nach `leno_plugin` zurückführen, damit beide Seiten dasselbe Schema sprechen.
-- Ruhiges Design: warmes Papierweiß, dunkle Tinte, Graphit-Akzente, kein Blau, keine Karten und Schatten, Serifenschrift für Fragen.
+- Ruhiges Design: warmes Papierweiß, dunkle Tinte, Graphit-Akzente, kein Blau, keine Karten und Schatten, Newsreader für Überschriften und Fragen, Inter für Text und Bedienung.
 
 ## Prüfen
 

@@ -22,7 +22,7 @@ const Repo = "https://github.com/LeonNonnast/ask_me"
 
 // pageCSP sperrt der Seite jeden Netzzugriff: Skript und Stil nur inline,
 // keine Verbindungen, keine Formulare, nicht einbettbar.
-const pageCSP = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+const pageCSP = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
 
 // Config sind die Einstellungen des Dienstes.
 type Config struct {
