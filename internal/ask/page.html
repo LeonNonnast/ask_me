@@ -33,7 +33,7 @@
   --ease: cubic-bezier(.2, .7, .2, 1);
   --t: 180ms;
   color-scheme: light;
-  font-family: "Newsreader", "Iowan Old Style", "Charter", Georgia, serif;
+  font-family: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 @media (prefers-color-scheme: dark) {
 :root:not([data-theme="light"]) {
@@ -388,12 +388,12 @@ body { font-size: 17px; line-height: 1.6; }
 .top, .nav { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--bg); }
 .brand-mark { display: none; }
 .brand-title, .progress-meta, .link-btn, .kbd-hint, .tag, .badge, .key, .btn, .hint-small, .facts, .dot-label, .scale-ends, .review-q, .json-head span, .card-cons, .sum-path {
-  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 .brand-title { font-weight: 500; color: var(--muted); }
 .bar { height: 2px; border-radius: 0; background: var(--border); }
 .bar > span { border-radius: 0; background: var(--text); }
-.eyebrow { text-transform: none; letter-spacing: 0; color: var(--muted); font-weight: 400; font-style: italic; font-size: 15px; }
+.eyebrow { text-transform: none; letter-spacing: 0; color: var(--muted); font-weight: 400; font-style: normal; font-size: 15px; }
 .q-title, .hero h1, .done h1 { font-weight: 500; letter-spacing: -.005em; }
 .hero h1 { font-size: clamp(28px, 5vw, 36px); }
 .q-title { font-size: clamp(22px, 4vw, 28px); }
@@ -416,7 +416,7 @@ body { font-size: 17px; line-height: 1.6; }
 .card-desc { font-size: 16px; }
 .card-cons { font-size: 13px; }
 .card-cons::before { color: var(--muted); }
-.badge { background: transparent; color: var(--muted); padding: 0; font-weight: 400; font-style: italic; font-size: 13px; }
+.badge { background: transparent; color: var(--muted); padding: 0; font-weight: 400; font-style: normal; font-size: 13px; }
 .badge::before { content: "— "; }
 .key { display: none; }
 
@@ -424,7 +424,7 @@ body { font-size: 17px; line-height: 1.6; }
 .field:focus { border-color: var(--text); box-shadow: none; }
 .dot-face { border-width: 1px; font-weight: 500; max-width: 52px; }
 .dot.is-on .dot-face { background: var(--text); color: var(--bg); border-color: var(--text); transform: none; }
-details.note summary { color: var(--muted); font-weight: 400; font-style: italic; }
+details.note summary { color: var(--muted); font-weight: 400; font-style: normal; }
 
 .btn { border-radius: 4px; font-weight: 500; font-size: 15px; min-height: 44px; border-width: 1px; }
 .btn-primary { background: var(--text); color: var(--bg); }
@@ -432,16 +432,16 @@ details.note summary { color: var(--muted); font-weight: 400; font-style: italic
 .btn-ghost { border-color: var(--border-strong); }
 
 .panel { background: transparent; border: 0; border-top: 1px solid var(--border); border-radius: 0; padding: 16px 0 0; }
-.panel h2 { font-family: "Inter", system-ui, sans-serif; font-size: 13px; font-weight: 500; }
-.steps-list .num { background: transparent; color: var(--muted); width: auto; font-weight: 400; font-family: "Inter", system-ui, sans-serif; }
+.panel h2 { font-family: "Geist", system-ui, sans-serif; font-size: 13px; font-weight: 500; }
+.steps-list .num { background: transparent; color: var(--muted); width: auto; font-weight: 400; font-family: "Geist", system-ui, sans-serif; }
 .steps-list .num { display: inline-block; min-width: 1.2em; height: auto; }
-.review-group h2 { text-transform: none; letter-spacing: 0; font-family: "Inter", system-ui, sans-serif; font-weight: 500; font-size: 13px; }
+.review-group h2 { text-transform: none; letter-spacing: 0; font-family: "Geist", system-ui, sans-serif; font-weight: 500; font-size: 13px; }
 .review-list { border-radius: 0; border-width: 1px 0; background: transparent; }
 .review-a { font-weight: 500; }
 .done-icon { width: 56px; height: 56px; background: transparent; border: 1px solid var(--border-strong); color: var(--text); }
 .done-icon svg { width: 26px; height: 26px; }
 .ctx { border-radius: 0; }
-.ctx-sec h3 { text-transform: none; letter-spacing: 0; color: var(--muted); font-weight: 400; font-style: italic; font-size: 15px; }
+.ctx-sec h3 { text-transform: none; letter-spacing: 0; color: var(--muted); font-weight: 400; font-style: normal; font-size: 15px; }
 .sum { border-radius: 0; background: transparent; border-left: 2px solid var(--border-strong); padding: 4px 0 4px 14px; }
 .screen { animation-duration: 160ms; }
 
@@ -451,7 +451,7 @@ details.note summary { color: var(--muted); font-weight: 400; font-style: italic
 .range-row { display: grid; grid-template-columns: 2.6em 1fr auto; align-items: center; gap: 14px; margin: 10px 0; }
 .range-row > span { display: flex; align-items: center; gap: 6px; }
 .range-row .field { width: 6.5em; }
-.range-row label { color: var(--muted); font-style: italic; }
+.range-row label { color: var(--muted); font-style: normal; }
 .range-row input[type=range] { width: 100%; accent-color: var(--text); }
 .range-row .field { padding: 8px 10px; font-variant-numeric: tabular-nums; }
 .range-unit { color: var(--muted); font-size: 15px; }

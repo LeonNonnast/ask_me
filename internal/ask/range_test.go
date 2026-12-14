@@ -150,10 +150,10 @@ func TestPage(t *testing.T) {
 		if !strings.Contains(string(p), "var MODE = '"+mode+"';") || strings.Contains(string(p), modePlaceholder) {
 			t.Errorf("%s: Modus nicht eingesetzt", mode)
 		}
-		if strings.Count(string(p), "src: url(data:font/woff2;base64,") != 2 || strings.Contains(string(p), fontsPlaceholder) {
+		if strings.Count(string(p), "src: url(data:font/woff2;base64,") != 1 || strings.Contains(string(p), fontsPlaceholder) {
 			t.Errorf("%s: Schriften nicht eingebettet", mode)
 		}
-		if strings.Count(string(p), "url(") != 2 {
+		if strings.Count(string(p), "url(") != 1 {
 			t.Errorf("%s: url() außer den eingebetteten Schriften", mode)
 		}
 		text := strings.ReplaceAll(string(p), "http://www.w3.org/2000/svg", "") // Namensraum, kein Abruf

@@ -16,8 +16,7 @@ var Fonts embed.FS
 
 const fontsPlaceholder = "/*__ASK_FONTS__*/"
 
-// pageFonts sind die @font-face-Regeln für page.html: Newsreader für
-// Fragen, Inter für Bedienelemente.
+// pageFonts ist die @font-face-Regel für page.html: Geist für alles.
 var pageFonts = func() string {
 	face := func(family, file, weight string) string {
 		b, err := Fonts.ReadFile("fonts/" + file)
@@ -28,7 +27,6 @@ var pageFonts = func() string {
 			"; src: url(data:font/woff2;base64," + base64.StdEncoding.EncodeToString(b) + ") format(\"woff2\"); }\n"
 	}
 	var s strings.Builder
-	s.WriteString(face("Newsreader", "newsreader-text.woff2", "200 800"))
-	s.WriteString(face("Inter", "inter.woff2", "100 900"))
+	s.WriteString(face("Geist", "geist.woff2", "100 900"))
 	return s.String()
 }()

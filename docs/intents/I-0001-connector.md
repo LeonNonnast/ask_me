@@ -31,6 +31,11 @@ tasks:
     duties: [code, docs, test]
     covers: [AC-06, AC-07]
     status: done
+  - id: T6
+    title: Schrift Geist statt Newsreader und Inter; Geschichte zeigt Einleitung, Hintergrund hinter „?“, Glossar und Bestätigen
+    duties: [code, docs, test]
+    covers: [AC-06, AC-07]
+    status: done
 ---
 
 ## Bezug und Änderung

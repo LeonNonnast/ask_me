@@ -26,7 +26,7 @@ func TestRoutes(t *testing.T) {
 	if w.Code != 200 || !strings.Contains(w.Body.String(), "https://ask.example/mcp") || !strings.Contains(w.Body.String(), "/ask#v1.") {
 		t.Errorf("/: %d", w.Code)
 	}
-	for _, p := range []string{"/docs", "/vertrauen", "/impressum", "/datenschutz", "/healthz", "/start.md", "/llms.txt", "/robots.txt", "/schema.md", "/static/wizard.png", "/static/story.js", "/static/vendor/gsap.min.js", "/static/vendor/ScrollTrigger.min.js", "/static/fonts/newsreader.woff2", "/static/fonts/newsreader-italic.woff2", "/static/fonts/inter.woff2"} {
+	for _, p := range []string{"/docs", "/vertrauen", "/impressum", "/datenschutz", "/healthz", "/start.md", "/llms.txt", "/robots.txt", "/schema.md", "/static/wizard.png", "/static/story.js", "/static/vendor/gsap.min.js", "/static/vendor/ScrollTrigger.min.js", "/static/fonts/geist.woff2", "/static/fonts/geist-italic.woff2"} {
 		if w := get(p); w.Code != 200 {
 			t.Errorf("%s: %d", p, w.Code)
 		}
