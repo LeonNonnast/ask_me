@@ -1,0 +1,10 @@
+# ask me
+
+> Offener MCP-Connector: Ein KI-Assistent zeigt dem Menschen einen Fragebogen (leno.ask/1) als Wizard im Chat; die Antworten (leno.ask.answers/1) kommen als Nachricht zurück. Ohne Konto, ohne Datenbank.
+
+- MCP-Server: {{.MCP}} (Streamable HTTP, keine Anmeldung)
+- Einrichtung für Assistenten: {{.Base}}/start.md
+- Schema: {{.Base}}/schema.md
+- Doku: {{.Base}}/docs
+- Vertrauen und Datenschutz: {{.Base}}/vertrauen
+- Quellcode: {{.Repo}}

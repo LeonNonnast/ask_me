@@ -26,10 +26,28 @@ func TestRoutes(t *testing.T) {
 	if w.Code != 200 || !strings.Contains(w.Body.String(), "https://ask.example/mcp") || !strings.Contains(w.Body.String(), "/ask#v1.") {
 		t.Errorf("/: %d", w.Code)
 	}
-	for _, p := range []string{"/datenschutz", "/privacy", "/healthz"} {
+	for _, p := range []string{"/docs", "/vertrauen", "/impressum", "/datenschutz", "/healthz", "/start.md", "/llms.txt", "/robots.txt", "/schema.md", "/static/wizard.png"} {
 		if w := get(p); w.Code != 200 {
 			t.Errorf("%s: %d", p, w.Code)
 		}
+	}
+	if w := get("/privacy"); w.Code != http.StatusMovedPermanently || w.Header().Get("Location") != "/datenschutz" {
+		t.Errorf("/privacy: %d %s", w.Code, w.Header().Get("Location"))
+	}
+	for _, p := range []string{"/", "/docs", "/vertrauen", "/impressum", "/datenschutz"} {
+		w := get(p)
+		body := w.Body.String()
+		for _, want := range []string{"/impressum", "/datenschutz", Repo} {
+			if !strings.Contains(body, want) {
+				t.Errorf("%s: Fußzeile ohne %s", p, want)
+			}
+		}
+		if strings.Contains(body, "<script") || strings.Contains(w.Header().Get("Content-Security-Policy"), "script-src") {
+			t.Errorf("%s: Seite mit Skript", p)
+		}
+	}
+	if w := get("/start.md"); !strings.Contains(w.Body.String(), "https://ask.example/mcp") {
+		t.Errorf("/start.md ohne MCP-Adresse")
 	}
 	if w := get("/nope"); w.Code != 404 {
 		t.Errorf("/nope: %d", w.Code)

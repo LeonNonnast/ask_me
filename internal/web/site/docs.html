@@ -1,0 +1,95 @@
+{{define "content"}}
+<p class="eyebrow">Dokumentation</p>
+<h1>ask me nutzen</h1>
+<p class="lead">Für Menschen, die den Connector einrichten, und für Agenten, die Fragebögen schreiben.</p>
+<ol class="toc">
+<li><a href="#einrichten">Einrichten</a></li>
+<li><a href="#ablauf">Ablauf einer Frage</a></li>
+<li><a href="#werkzeuge">Werkzeuge</a></li>
+<li><a href="#fragebogen">Aufbau eines Fragebogens</a></li>
+<li><a href="#antworten">Antworten</a></li>
+<li><a href="#grenzen">Grenzen</a></li>
+<li><a href="#selbst">Selbst betreiben</a></li>
+<li><a href="#faq">Häufige Fragen</a></li>
+</ol>
+
+<h2 id="einrichten">1. Einrichten</h2>
+<p>Adresse des Connectors (MCP über Streamable HTTP, ohne Anmeldung):</p>
+<pre><code>{{.MCP}}</code></pre>
+<p>In Claude unter <em>Einstellungen → Connectors → Eigenen Connector hinzufügen</em> eintragen. In Claude Code:</p>
+<pre><code>claude mcp add --transport http --scope user ask-me {{.MCP}}</code></pre>
+<p>Agenten können sich selbst einrichten lassen: <a href="/start.md">/start.md</a>. Eine Kurzfassung für Sprachmodelle steht unter <a href="/llms.txt">/llms.txt</a>.</p>
+
+<h2 id="ablauf">2. Ablauf einer Frage</h2>
+<ol class="steps">
+<li>Der Agent ruft <code>ask</code> mit einem Fragebogen auf. Der Server prüft ihn und meldet Fehler mit Fundstelle zurück.</li>
+<li>Kann der Client MCP Apps, zeigt er das Formular im Chat. Es bekommt den Fragebogen vom Client, nicht vom Server.</li>
+<li>Nach dem Absenden schickt das Formular eine Nachricht mit Zusammenfassung und JSON (<code>leno.ask.answers/1</code>) in den Chat. Manche Clients fragen beim ersten Mal, ob das Formular schreiben darf.</li>
+<li>Ohne MCP Apps liefert <code>ask</code> einen Link <code>/ask#v1.…</code>. Der Fragebogen steht hinter „#“; diesen Teil schickt der Browser nie an einen Server. Nach dem Absenden kopierst du den Antwortblock in den Chat.</li>
+</ol>
+
+<h2 id="werkzeuge">3. Werkzeuge</h2>
+<table>
+<thead><tr><th>Werkzeug</th><th>Zweck</th></tr></thead>
+<tbody>
+<tr><td><code>ask</code></td><td>Fragebogen prüfen und zeigen. <code>delivery</code>: <code>auto</code> (Standard), <code>app</code> oder <code>link</code>.</td></tr>
+<tr><td><code>ask_schema</code></td><td>Aufbau von Fragebogen und Antworten mit vollständigem Beispiel.</td></tr>
+<tr><td><code>ask_check</code></td><td>Fragebogen nur prüfen.</td></tr>
+<tr><td><code>ask_check_answers</code></td><td>Eingefügte Antworten gegen den Fragebogen prüfen und mit den Beschriftungen ordnen.</td></tr>
+</tbody>
+</table>
+<p class="small">Alle Werkzeuge sind nur lesend (<code>readOnlyHint</code>) und ändern nichts außerhalb des Chats.</p>
+
+<h2 id="fragebogen">4. Aufbau eines Fragebogens</h2>
+<p>Ein Fragebogen ist JSON nach <code>leno.ask/1</code>: Titel, Einleitung, Glossar und Schritte mit Fragen. Jede Frage braucht <code>context.why</code>. Die vollständige Beschreibung liefert <code>ask_schema</code>; als Text: <a href="/schema.md">/schema.md</a>.</p>
+<table>
+<thead><tr><th>Art</th><th>Für</th><th>Felder</th></tr></thead>
+<tbody>
+<tr><td><code>single</code></td><td>eine Antwort aus mehreren</td><td><code>options</code>, <code>allow_other</code></td></tr>
+<tr><td><code>multi</code></td><td>mehrere Antworten</td><td><code>options</code>, <code>allow_other</code></td></tr>
+<tr><td><code>line</code>, <code>text</code></td><td>kurzer bzw. langer Text</td><td>–</td></tr>
+<tr><td><code>confirm</code></td><td>Ja oder Nein</td><td>–</td></tr>
+<tr><td><code>scale</code></td><td>ganze Zahl auf einer Skala</td><td><code>min</code>, <code>max</code>, <code>labels</code></td></tr>
+<tr><td><code>range</code></td><td>Spanne von–bis</td><td><code>min</code>, <code>max</code>, <code>step</code>, <code>unit</code></td></tr>
+</tbody>
+</table>
+<p>Für jede Frage zusätzlich: <code>required</code>, <code>help</code>, <code>allow_note</code> und <code>show_if</code> (erscheint nur bei passender früherer Antwort).</p>
+<details><summary>Beispiel ansehen</summary>
+<pre><code>{{.ExampleJSON}}</code></pre>
+<p><a href="{{.Example}}">Dieses Beispiel im Browser beantworten</a></p>
+</details>
+
+<h2 id="antworten">5. Antworten</h2>
+<pre><code>{
+  "schema": "leno.ask.answers/1",
+  "title": "Planung des Teamausflugs",
+  "status": "submitted",
+  "answers": {
+    "format": { "value": "offsite", "label": "Offsite mit Workshop", "note": "" },
+    "budget": { "value": { "from": 40, "to": 120 }, "label": "40–120 €" },
+    "no_gos": { "value": null }
+  }
+}</code></pre>
+<p>Ohne Antwort steht <code>value: null</code>. Nicht gezeigte bedingte Fragen fehlen. „Andere Antwort“ steht in <code>other</code>, die Notiz in <code>note</code>. Bricht der Mensch ab, kommt eine Nachricht mit <code>status: cancelled</code>.</p>
+
+<h2 id="grenzen">6. Grenzen</h2>
+<ul>
+<li>Fragebogen höchstens 256 KB, 50 Schritte, 200 Fragen.</li>
+<li>Claude nimmt aus einem Formular höchstens 8.000 Zeichen je Nachricht an. Lange Antworten schickt das Formular kompakt; reicht das nicht, landen sie im Kontext des Agenten.</li>
+<li>Höchstens 120 Anfragen je Minute und IP-Adresse an <code>/mcp</code>.</li>
+<li>Der Link kann lang werden; der Agent muss ihn unverändert weitergeben. Eine Prüfsumme erkennt Abschreibfehler.</li>
+<li>Die Oberfläche ist auf Deutsch.</li>
+</ul>
+
+<h2 id="selbst">7. Selbst betreiben</h2>
+<p>Ein Go-Programm ohne Abhängigkeiten und ohne Datenbank:</p>
+<pre><code>git clone {{.Repo}}
+cd ask_me &amp;&amp; go run ./cmd/askme     # http://localhost:8080</code></pre>
+<p>Umgebung: <code>PORT</code>, <code>ASK_PUBLIC_URL</code>, <code>ASK_RATE_PER_MINUTE</code>. Ein Dockerfile liegt bei.</p>
+
+<h2 id="faq">8. Häufige Fragen</h2>
+<details><summary>Es erscheint kein Formular im Chat.</summary><p>Dein Client zeigt vermutlich keine MCP Apps. Sag dem Agenten „gib mir den Link“; er ruft <code>ask</code> dann mit <code>delivery: "link"</code> auf.</p></details>
+<details><summary>Claude fragt, ob das Formular eine Nachricht senden darf.</summary><p>Das ist so gewollt: Das Formular schreibt in deinem Namen. Erlaube es, dann stehen die Antworten im Chat.</p></details>
+<details><summary>Ich habe das Fenster versehentlich geschlossen.</summary><p>Über den Link liegt der Zwischenstand in deinem Browser; öffne den Link einfach erneut. Im Chat hängt es vom Client ab, ob das Formular seinen Stand behält.</p></details>
+<details><summary>Woher kommt das Format leno.ask/1?</summary><p>Aus <code>leno ask</code>, einem Werkzeug für die Zusammenarbeit von Menschen und Agenten. ask me macht es als Connector für alle verfügbar und ergänzt die Art <code>range</code>.</p></details>
+{{end}}

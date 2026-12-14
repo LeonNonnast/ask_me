@@ -30,7 +30,7 @@ Fragearten: `single`, `multi`, `line`, `text`, `confirm`, `scale`, `range` (von�
 - **Im Chat (MCP App):** Das Formular schickt die Antworten per `ui/message` als deine Nachricht in den Chat. Die Seite hat keinen Netzzugriff, auch nicht zu diesem Server.
 - **Per Link:** `/ask#v1.…` – der Fragebogen steht hinter „#“, und diesen Teil schickt der Browser nie an einen Server. Nach dem Absenden kopierst du einen Antwortblock in den Chat.
 
-Was protokolliert wird und was nicht: [/datenschutz](internal/web/privacy.html).
+Was protokolliert wird und was nicht: [Vertrauen und Sicherheit](https://ask.nonnast.dev/vertrauen), [Datenschutz](https://ask.nonnast.dev/datenschutz).
 
 ## Selbst betreiben
 

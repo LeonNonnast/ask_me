@@ -1,15 +1,12 @@
 // Package web verbindet die Wege von ask me unter einer Adresse: /mcp (MCP
 // über Streamable HTTP), /ask (statische Seite für den Link-Weg), / (Start),
-// /datenschutz und /healthz.
+// /docs, /vertrauen, /impressum, /datenschutz, Texte für Agenten und /healthz.
 //
 // Protokolliert werden nur Methode, Pfad, Status und Dauer: keine Inhalte,
 // keine Fragment-Teile (die kommen ohnehin nie an), keine IP-Adressen.
 package web
 
 import (
-	"bytes"
-	_ "embed"
-	"html/template"
 	"log"
 	"net/http"
 	"strings"
@@ -26,12 +23,6 @@ const Repo = "https://github.com/LeonNonnast/ask_me"
 // pageCSP sperrt der Seite jeden Netzzugriff: Skript und Stil nur inline,
 // keine Verbindungen, keine Formulare, nicht einbettbar.
 const pageCSP = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
-
-//go:embed home.html
-var homeHTML string
-
-//go:embed privacy.html
-var privacyHTML string
 
 // Config sind die Einstellungen des Dienstes.
 type Config struct {
@@ -54,8 +45,10 @@ func Handler(cfg Config) (http.Handler, error) {
 	if err != nil {
 		return nil, err
 	}
-	home := template.Must(template.New("home").Parse(homeHTML))
-	privacy := template.Must(template.New("privacy").Parse(privacyHTML))
+	st, err := newSite(cfg.Version, strings.TrimRight(cfg.BaseURL, "/"), exampleFrag)
+	if err != nil {
+		return nil, err
+	}
 
 	srv := &mcp.Server{Name: "ask-me", Version: cfg.Version, BaseURL: cfg.BaseURL}
 	var mcpHandler http.Handler = srv
@@ -80,38 +73,7 @@ func Handler(cfg Config) (http.Handler, error) {
 		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
 		_, _ = w.Write([]byte("ok\n"))
 	})
-	render := func(t *template.Template) http.HandlerFunc {
-		return func(w http.ResponseWriter, r *http.Request) {
-			base := cfg.BaseURL
-			if base == "" {
-				base = baseURL(r)
-			}
-			var b bytes.Buffer
-			if err := t.Execute(&b, map[string]any{
-				"MCP":     base + "/mcp",
-				"Example": template.URL("/ask#" + exampleFrag),
-				"Repo":    Repo,
-				"Version": cfg.Version,
-			}); err != nil {
-				http.Error(w, "Seite nicht erzeugt.", http.StatusInternalServerError)
-				return
-			}
-			w.Header().Set("Content-Type", "text/html; charset=utf-8")
-			w.Header().Set("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
-			w.Header().Set("Cache-Control", "public, max-age=300")
-			_, _ = w.Write(b.Bytes())
-		}
-	}
-	mux.HandleFunc("/datenschutz", render(privacy))
-	mux.HandleFunc("/privacy", render(privacy))
-	homeHandler := render(home)
-	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Path != "/" {
-			http.NotFound(w, r)
-			return
-		}
-		homeHandler(w, r)
-	})
+	st.register(mux)
 	return logged(cfg.Logger, secure(mux)), nil
 }
 

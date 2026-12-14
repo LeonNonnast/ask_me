@@ -21,6 +21,11 @@ tasks:
     duties: [code, docs]
     covers: [AC-07]
     status: done
+  - id: T4
+    title: Landing Page mit Doku, Vertrauen, Impressum und Datenschutz nach dem Vorbild von taskflow-hub
+    duties: [code, docs, test]
+    covers: [AC-06, AC-07]
+    status: done
 ---
 
 ## Bezug und Änderung

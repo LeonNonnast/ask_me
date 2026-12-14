@@ -1,0 +1,60 @@
+{{define "content"}}
+<section class="hero">
+<p class="eyebrow">Ein offener MCP-Connector</p>
+<h1>Gute Fragen.<br>In Ruhe beantwortet.</h1>
+<p class="lead">Statt einer Liste offener Punkte im Fließtext stellt dir dein Agent einen Fragebogen: eine Frage je Seite, mit dem Hintergrund, den du zum Entscheiden brauchst. Deine Antworten landen als Nachricht im Chat – und nirgends sonst.</p>
+<div class="actions">
+<a class="btn primary" href="#einrichten">Einrichten</a>
+<a class="btn" href="{{.Example}}">Beispiel ansehen</a>
+</div>
+<p class="small" style="margin-top:14px">Kostenlos · ohne Konto · ohne Datenbank · Quellcode offen</p>
+<figure>
+<img src="/static/wizard.png" width="1400" height="1000" alt="Eine Frage des Wizards im Chat: „In welchem Rahmen liegt das Budget pro Person?“ mit zwei Reglern für von und bis, darüber die Spanne 40–130 €, unten Zurück und Weiter.">
+<figcaption>Eine Frage je Seite, Hintergrund hinter „?“, Übersicht vor dem Absenden.</figcaption>
+</figure>
+</section>
+
+<h2 id="so-gehts">So geht’s</h2>
+<ol class="steps">
+<li><strong>Dein Agent merkt, dass er dich etwas fragen muss</strong> – etwa vor einer Entscheidung, einer Planung oder einem Entwurf. Er schreibt die Fragen als Fragebogen, jede mit ihrem Warum.</li>
+<li><strong>Du siehst ein ruhiges Formular direkt im Chat.</strong> Eine Frage je Seite, Antworten mit Beschreibung und Empfehlung, Begriffe erklärt, dazu „Andere Antwort“ und Notizen.</li>
+<li><strong>Du prüfst alles in einer Übersicht und sendest ab.</strong> Die Antworten stehen als deine Nachricht im Chat, und der Agent arbeitet mit ihnen weiter.</li>
+</ol>
+<p>Kann dein Client keine Formulare im Chat zeigen, gibt dir der Agent einen Link. Du beantwortest die Fragen im Browser und kopierst die Antworten zurück in den Chat.</p>
+
+<h2>Was ein Fragebogen kann</h2>
+<ul class="rows">
+<li><strong>Sieben Fragearten</strong><p>Einzel- und Mehrfachauswahl, Zeile, Text, Ja/Nein, Skala und Spanne von–bis mit Einheit.</p></li>
+<li><strong>Kontext statt Rätselraten</strong><p>Jede Frage bringt ihr Warum mit. Hinter „?“ stehen Herkunft, Zusammenfassungen verknüpfter Dokumente und ein Glossar; Fachbegriffe sind im Fragetext unterstrichen.</p></li>
+<li><strong>Empfehlungen und Folgen</strong><p>Antworten zeigen, was der Agent empfiehlt und was aus einer Wahl folgt.</p></li>
+<li><strong>Fragen, die von Antworten abhängen</strong><p>Eine Frage erscheint nur, wenn eine frühere passend beantwortet ist.</p></li>
+<li><strong>Tastatur, hell und dunkel, mobil</strong><p>Ziffern wählen, Enter geht weiter. Der Zwischenstand bleibt im Browser, falls du das Fenster schließt.</p></li>
+</ul>
+
+<h2 id="einrichten">Mit deinem Agenten starten</h2>
+<p>Die Adresse des Connectors ist für alle Clients dieselbe. Eine Anmeldung gibt es nicht.</p>
+<pre><code>{{.MCP}}</code></pre>
+
+<h3>Claude (claude.ai und Desktop)</h3>
+<ol class="steps">
+<li>Öffne <em>Einstellungen → Connectors</em> und wähle <em>Eigenen Connector hinzufügen</em>. In Team und Enterprise fügt ein Owner den Connector hinzu.</li>
+<li>Name: <code>ask me</code>, Adresse: <code>{{.MCP}}</code>. Speichern, fertig.</li>
+<li>Schalte ask me im Chat unter „+“ → <em>Connectors</em> ein. Bitte den Agenten zum Beispiel: „Stell mir deine offenen Fragen mit ask me.“</li>
+</ol>
+
+<h3>Claude Code</h3>
+<pre><code>claude mcp add --transport http --scope user ask-me {{.MCP}}</code></pre>
+<p>Claude Code zeigt keine Formulare im Terminal. Der Agent gibt dir dann einen Link für den Browser.</p>
+
+<h3>Andere Clients</h3>
+<p>Jeder Client mit MCP über Streamable HTTP funktioniert. Clients mit MCP Apps (laut Client-Übersicht des Protokolls etwa VS Code, Goose oder Microsoft 365 Copilot) zeigen das Formular im Chat, alle anderen bekommen den Link. Für Agenten gibt es eine Anleitung zum Selbstlesen:</p>
+<pre><code>Richte mir ask me ein: {{.Base}}/start.md</code></pre>
+
+<h2>Deine Antworten gehören dir</h2>
+<ul class="rows">
+<li><strong>Antworten erreichen uns nicht</strong><p>Im Chat übergibt das Formular deine Antworten direkt an deinen Client. Die Seite hat technisch keinen Netzzugriff – auch nicht zu uns.</p></li>
+<li><strong>Nichts gespeichert</strong><p>Keine Datenbank, keine Konten, keine Cookies, keine Analyse. Die Fragen sieht der Server nur kurz zur Prüfung.</p></li>
+<li><strong>Prüfbar statt versprochen</strong><p>Der Code ist offen (MIT). Was genau wohin fließt, steht auf <a href="/vertrauen">Vertrauen und Sicherheit</a>.</p></li>
+</ul>
+<div class="actions"><a class="btn" href="/vertrauen">Wie wir das sicherstellen</a><a class="btn" href="/docs">Zur Doku</a></div>
+{{end}}

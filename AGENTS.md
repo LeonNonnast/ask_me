@@ -11,7 +11,7 @@ ask me ist ein öffentlicher, zustandsloser MCP-Connector: Ein Agent schickt ein
 | `cmd/askme/` | Einstieg des Dienstes; liest `PORT`, `ASK_PUBLIC_URL`, `ASK_RATE_PER_MINUTE` |
 | `internal/ask/` | Prüfung von Fragebogen und Antworten (aus leno_plugin übernommen, um `range` erweitert), Link-Fragment, eingebettete Seite `page.html`, Schema-Text `schema.md`, Beispiel `example.json` |
 | `internal/mcp/` | MCP-Server (JSON-RPC 2.0 über Streamable HTTP, zustandslos) mit den Werkzeugen und der UI-Resource |
-| `internal/web/` | HTTP-Routen `/mcp`, `/ask`, `/`, `/datenschutz`, `/healthz`, Ratenlimit, Startseite und Datenschutz |
+| `internal/web/` | HTTP-Routen und öffentliche Seiten nach dem Vorbild von taskflow-hub: `/` (Start), `/docs`, `/vertrauen`, `/impressum`, `/datenschutz`, für Agenten `/start.md`, `/llms.txt`, `/schema.md`; Vorlagen in `site/`, Bild in `static/`; Ratenlimit |
 | `docs/` | `adr/` (Entscheidungen), `features/` (Verhalten und Akzeptanzkriterien), `intents/` (Vorhaben mit Tasks), Pfade in [leno.yaml](leno.yaml) |
 | `Dockerfile`, `railway.json` | Build und Betrieb auf Railway |
 

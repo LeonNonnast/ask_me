@@ -1,0 +1,91 @@
+{{define "layout"}}<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Title}}</title>
+<meta name="description" content="{{.Description}}">
+<link rel="canonical" href="{{.Base}}{{.Path}}">
+<meta property="og:title" content="{{.Title}}">
+<meta property="og:description" content="{{.Description}}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{.Base}}{{.Path}}">
+<meta property="og:image" content="{{.Base}}/static/wizard.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232b2a27'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' text-anchor='middle' fill='%23f7f5f0'%3E%3F%3C/text%3E%3C/svg%3E">
+<style>
+:root { --bg:#f7f5f0; --surface:#fbfaf7; --surface-2:#efece5; --text:#2b2a27; --muted:#6f6b63; --border:#e2ded5; --strong:#cdc8bc; color-scheme: light dark;
+  --serif:"Iowan Old Style","Charter","Georgia",serif; --sans:system-ui,-apple-system,"Segoe UI",sans-serif; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+@media (prefers-color-scheme: dark) { :root { --bg:#1c1b19; --surface:#22211e; --surface-2:#2a2926; --text:#e6e2da; --muted:#a29d93; --border:#34322e; --strong:#46433d; } }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin:0; background:var(--bg); color:var(--text); font:17px/1.65 var(--serif); }
+a { color:inherit; text-decoration-color:var(--strong); text-underline-offset:3px; }
+a:hover { text-decoration-color:var(--text); }
+:focus-visible { outline:2px solid var(--text); outline-offset:3px; }
+.skip { position:absolute; left:-999px; } .skip:focus { left:16px; top:12px; background:var(--bg); padding:6px 10px; }
+.wrap { max-width:760px; margin:0 auto; padding:0 20px; }
+header.top { border-bottom:1px solid var(--border); }
+header.top .wrap { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:60px; }
+.brand { font-size:19px; text-decoration:none; font-weight:500; }
+.brand span { color:var(--muted); font-style:italic; font-weight:400; }
+nav.main { display:flex; gap:20px; font:15px var(--sans); flex-wrap:wrap; }
+nav.main a { text-decoration:none; color:var(--muted); }
+nav.main a:hover, nav.main a[aria-current] { color:var(--text); }
+main { padding:56px 0 80px; }
+h1 { font-weight:500; font-size:clamp(34px,7vw,50px); line-height:1.12; letter-spacing:-.01em; margin:0 0 18px; }
+h2 { font-weight:500; font-size:clamp(24px,4.4vw,30px); line-height:1.25; margin:72px 0 12px; }
+h3 { font-weight:500; font-size:20px; margin:32px 0 6px; }
+p, li { max-width:64ch; }
+.eyebrow { color:var(--muted); font-style:italic; margin:0 0 10px; }
+.lead { font-size:clamp(19px,3vw,22px); color:var(--muted); margin:0 0 28px; }
+.small, .meta { font:14px/1.55 var(--sans); color:var(--muted); }
+.actions { display:flex; gap:12px; flex-wrap:wrap; margin:28px 0 0; }
+.btn { display:inline-flex; align-items:center; min-height:46px; padding:0 20px; border:1px solid var(--strong); border-radius:4px; font:500 15px var(--sans); text-decoration:none; }
+.btn.primary { background:var(--text); color:var(--bg); border-color:var(--text); }
+.btn:hover { border-color:var(--text); }
+code, pre, kbd { font-family:var(--mono); font-size:14px; }
+code { background:var(--surface-2); padding:1px 5px; border-radius:3px; }
+pre { background:var(--surface-2); padding:14px 16px; overflow-x:auto; border-left:2px solid var(--strong); line-height:1.5; }
+pre code { background:none; padding:0; }
+.rows { margin:24px 0 0; padding:0; list-style:none; border-top:1px solid var(--border); }
+.rows > li { padding:18px 0 18px 2px; border-bottom:1px solid var(--border); max-width:none; }
+.rows strong { font-weight:500; display:block; font-size:19px; }
+.rows p { margin:4px 0 0; color:var(--muted); }
+ol.steps { padding-left:1.4em; } ol.steps li { margin:10px 0; padding-left:4px; }
+figure { margin:40px 0 0; }
+figure img { width:100%; height:auto; display:block; border:1px solid var(--border); }
+figcaption { font:14px var(--sans); color:var(--muted); margin-top:8px; }
+table { border-collapse:collapse; width:100%; font-size:16px; margin:16px 0; }
+th, td { text-align:left; vertical-align:top; padding:10px 12px 10px 0; border-bottom:1px solid var(--border); }
+th { font:500 14px var(--sans); color:var(--muted); }
+details { border-bottom:1px solid var(--border); padding:12px 0; }
+details summary { cursor:pointer; font-size:18px; }
+.toc { font:15px/1.9 var(--sans); padding-left:1.2em; }
+blockquote { margin:20px 0; padding:2px 0 2px 16px; border-left:2px solid var(--strong); color:var(--muted); font-style:italic; }
+footer.bottom { border-top:1px solid var(--border); padding:28px 0 48px; font:14px/1.8 var(--sans); color:var(--muted); }
+footer.bottom nav { display:flex; gap:18px; flex-wrap:wrap; margin-bottom:8px; }
+footer.bottom a { color:var(--muted); }
+</style>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/">ask me <span>· Fragebögen für Agenten</span></a>
+<nav class="main" aria-label="Hauptnavigation">
+<a href="/#so-gehts">So geht’s</a>
+<a href="/docs"{{if eq .Path "/docs"}} aria-current="page"{{end}}>Doku</a>
+<a href="/vertrauen"{{if eq .Path "/vertrauen"}} aria-current="page"{{end}}>Vertrauen</a>
+<a href="{{.Repo}}">Code</a>
+</nav>
+</div></header>
+<main id="inhalt"><div class="wrap">
+{{template "content" .}}
+</div></main>
+<footer class="bottom"><div class="wrap">
+<nav aria-label="Rechtliches und Hilfe">
+<a href="/docs">Doku</a><a href="/vertrauen">Vertrauen und Sicherheit</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a><a href="{{.Repo}}">Quellcode (MIT)</a><a href="{{.Repo}}/issues">Fehler melden</a>
+</nav>
+<div>ask me {{.Version}} · Fragebogen-Format leno.ask/1 · betrieben von {{.Operator}}</div>
+</div></footer>
+</body>
+</html>{{end}}
