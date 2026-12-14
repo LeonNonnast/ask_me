@@ -1,0 +1,37 @@
+# Agentenanweisungen
+
+## Einstieg
+
+ask me ist ein öffentlicher, zustandsloser MCP-Connector: Ein Agent schickt einen Fragebogen (`leno.ask/1`), der Mensch beantwortet ihn in einem ruhigen Wizard, die Antworten (`leno.ask.answers/1`) kommen über den Client zurück in den Chat. Vision und Grenzen: [CONCEPT.md](CONCEPT.md). Herkunft: `leno ask` aus `leno_plugin` (cli/internal/ask), dort ADR-0009 und F-0018.
+
+## Struktur
+
+| Ordner | Inhalt |
+| --- | --- |
+| `cmd/askme/` | Einstieg des Dienstes; liest `PORT`, `ASK_PUBLIC_URL`, `ASK_RATE_PER_MINUTE` |
+| `internal/ask/` | Prüfung von Fragebogen und Antworten (aus leno_plugin übernommen, um `range` erweitert), Link-Fragment, eingebettete Seite `page.html`, Schema-Text `schema.md`, Beispiel `example.json` |
+| `internal/mcp/` | MCP-Server (JSON-RPC 2.0 über Streamable HTTP, zustandslos) mit den Werkzeugen und der UI-Resource |
+| `internal/web/` | HTTP-Routen `/mcp`, `/ask`, `/`, `/datenschutz`, `/healthz`, Ratenlimit, Startseite und Datenschutz |
+| `docs/` | `adr/` (Entscheidungen), `features/` (Verhalten und Akzeptanzkriterien), `intents/` (Vorhaben mit Tasks), Pfade in [leno.yaml](leno.yaml) |
+| `Dockerfile`, `railway.json` | Build und Betrieb auf Railway |
+
+## Konventionen
+
+- Ordner- und Dateinamen englisch, Inhalte deutsch.
+- Go nur mit der Standardbibliothek. Die Seite ist eine einzige HTML-Datei mit eigenem CSS und JS, ohne Netzzugriff (ein Test prüft das).
+- Kein State beim Server: keine Datenbank, keine Konten, keine Inhalte in Logs. Wer davon abweichen will, braucht ein ADR.
+- Eine Information, ein Ort: verlinken statt kopieren. Das Schema beschreibt `internal/ask/schema.md`; Werkzeuge und Seiten verweisen darauf.
+- Änderungen an `internal/ask/` (Prüfung, Seite) möglichst auch nach `leno_plugin` zurückführen, damit beide Seiten dasselbe Schema sprechen.
+- Ruhiges Design: warmes Papierweiß, dunkle Tinte, Graphit-Akzente, kein Blau, keine Karten und Schatten, Serifenschrift für Fragen.
+
+## Prüfen
+
+```bash
+test -z "$(gofmt -l .)" && go vet ./... && go test ./...
+```
+
+Das führt der CI-Workflow [ci.yml](.github/workflows/ci.yml) aus. Lokal starten: `go run ./cmd/askme`, dann `http://localhost:8080/`.
+
+## Git
+
+Commits mit der privaten Git-Identität, ohne Overrides. Wie in leno_plugin trägt jeder Commit `Task: I-xxxx/Tn` zu einem Intent unter `docs/intents/` (Intent → Task → Commit).

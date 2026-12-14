@@ -1,0 +1,11 @@
+# Leno – Intent → Task → Commit (wie in leno_plugin).
+mode: warn              # strict = Commit blockieren | warn = nur melden
+base_branch: main
+intents_dir: docs/intents
+features_dir: docs/features
+adr_dir: docs/adr
+concept: CONCEPT.md
+exempt_branches: []
+test_patterns: ["**/*_test.*"]
+docs_patterns: [docs/**, "**/*.md"]
+dependency_patterns: ["**/go.mod", "**/go.sum"]

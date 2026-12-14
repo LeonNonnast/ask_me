@@ -1,0 +1,163 @@
+{
+  "schema": "leno.ask/1",
+  "title": "Offene Punkte zu interaktiven Fragen (I-0020)",
+  "intro": {
+    "summary": "Bevor leno ask gebaut wird, brauchen wir deine Entscheidung zu ADR-0009 und ein paar Festlegungen: wie Codex ohne Port fragt, wie lange der Wizard wartet und welche Fragearten zuerst gründlich sitzen sollen. Zum Schluss deine Meinung zum Wizard selbst.",
+    "origin": "Am Ende von I-0019 standen offene Entscheidungen als Fließtext im Chat; zu ADR-0008 fehlte die Erinnerung, worum es ging. Daraus entstanden Feature F-0018 (interaktive Fragen mit Kontext), ADR-0009 (Schema und Wizard) und Intent I-0020. Dieser Fragebogen ist zugleich der erste Entwurf des Wizards."
+  },
+  "glossary": [
+    { "term": "ADR", "definition": "Architecture Decision Record: eine festgehaltene Entscheidung mit Frage, Alternativen, Entscheidung und Folgen." },
+    { "term": "Wizard", "definition": "Fragebogen im Browser, der dich Schritt für Schritt führt – eine Frage je Bildschirm, am Ende eine Übersicht." },
+    { "term": "Sandbox", "definition": "Abgeschotteter Bereich, in dem ein Agent Befehle ausführt; was er darf (Dateien, Netz, Ports), ist dort begrenzt." },
+    { "term": "Port", "definition": "Nummer, unter der ein Programm auf dem eigenen Rechner Verbindungen annimmt, z. B. 127.0.0.1:53817." }
+  ],
+  "steps": [
+    {
+      "id": "decision",
+      "title": "Entscheidung ADR-0009",
+      "questions": [
+        {
+          "id": "adr_0009",
+          "kind": "single",
+          "label": "Nimmst du ADR-0009 an?",
+          "required": true,
+          "context": {
+            "why": "Solange das ADR nur vorgeschlagen ist, baut T3 (leno ask) auf einer offenen Entscheidung. Mit der Annahme stehen Format, Seite und Rückweg der Antworten fest.",
+            "origin": "Entstanden in der Planung von I-0020 (T1), zusammen mit Feature F-0018.",
+            "summaries": [
+              {
+                "ref": "ADR-0009",
+                "path": "docs/adr/ADR-0009-ask-schema.md",
+                "text": "Rückweg: A – lokaler Server in leno ask auf 127.0.0.1 mit zufälligem Port und einmaligem Schlüssel, der Befehl wartet und gibt JSON aus; B – statische Datei, Antworten als Download; C – Zwischenablage. Format: D – JSON mit Vertrag leno.ask/1; E – Markdown mit YAML-Kopf. Seite: F – eine eingebettete HTML-Datei mit eigenem CSS und JS; G – Seite in Go aus Vorlagen. Empfohlen sind A, D und F: der Agent bekommt die Antworten ohne Umweg, leno bleibt bei der Go-Standardbibliothek, die Seite bleibt offline."
+              },
+              {
+                "ref": "F-0018",
+                "path": "docs/features/F-0018-interactive-questions.md",
+                "text": "Fragen im Text, per Auswahl im Chat oder im Wizard – je nach Menge und Kontext. Jede Frage bringt ihren Kontext mit: Warum, Woher, Zusammenfassungen, Begriffe."
+              }
+            ],
+            "terms": ["ADR", "Wizard", "Port"]
+          },
+          "options": [
+            { "value": "accept", "label": "Annehmen", "description": "A, D und F gelten: lokaler Server, JSON-Schema, eine eingebettete Seite.", "consequence": "Status wird „angenommen“; T3 beginnt.", "recommended": true },
+            { "value": "revise", "label": "Überarbeiten", "description": "Ich nenne, was sich ändern soll.", "consequence": "Das ADR bleibt vorgeschlagen; der Agent überarbeitet es vor T3." },
+            { "value": "reject", "label": "Ablehnen", "description": "Der Ansatz passt so nicht.", "consequence": "T2 und T3 ruhen; wir suchen gemeinsam einen anderen Weg." }
+          ],
+          "allow_other": true,
+          "allow_note": true
+        },
+        {
+          "id": "adr_0009_change",
+          "kind": "text",
+          "label": "Was soll sich an ADR-0009 ändern?",
+          "required": true,
+          "show_if": { "question": "adr_0009", "equals": "revise" },
+          "context": {
+            "why": "Damit der Agent das ADR gezielt überarbeitet und nicht rät.",
+            "summaries": [
+              { "ref": "ADR-0009", "path": "docs/adr/ADR-0009-ask-schema.md", "text": "Vorgeschlagen: A (lokaler Server), D (JSON leno.ask/1), F (eine eingebettete HTML-Datei)." }
+            ],
+            "terms": ["ADR"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "codex",
+      "title": "Codex und Sandbox",
+      "questions": [
+        {
+          "id": "codex_fallback",
+          "kind": "confirm",
+          "label": "Soll der Agent auf die Auswahl im Chat zurückfallen, wenn er in seiner Sandbox keinen Port öffnen darf?",
+          "required": true,
+          "context": {
+            "why": "Ob Codex einen lokalen Port öffnen darf, ist noch nicht geprüft. Ohne Port startet der Wizard nicht; die Frage ist, was dann passiert.",
+            "origin": "Grenzfall in F-0018 und offene Frage in I-0020; bisher als „Vorschlag, offen“ markiert.",
+            "summaries": [
+              { "ref": "F-0018", "path": "docs/features/F-0018-interactive-questions.md", "text": "Grenzfall: Agent darf keinen Port öffnen – Meldung mit Grund; der Agent fragt per Auswahl im Chat (Vorschlag, offen)." }
+            ],
+            "terms": ["Sandbox", "Port", "Wizard"]
+          }
+        },
+        {
+          "id": "codex_fallback_instead",
+          "kind": "line",
+          "label": "Was soll stattdessen passieren?",
+          "required": true,
+          "show_if": { "question": "codex_fallback", "equals": false },
+          "context": {
+            "why": "Ohne Rückfall braucht der Agent eine andere Anweisung, sonst bleibt er stecken."
+          }
+        }
+      ]
+    },
+    {
+      "id": "command",
+      "title": "Befehl leno ask",
+      "questions": [
+        {
+          "id": "timeout",
+          "kind": "single",
+          "label": "Wie lange soll leno ask standardmäßig auf deine Antworten warten?",
+          "required": true,
+          "context": {
+            "why": "Der Agent wartet, solange der Befehl läuft. Zu kurz, und lange Fragebögen brechen ab; zu lang, und ein vergessener Tab blockiert den Agenten.",
+            "origin": "F-0018 nennt 30 Minuten als Standard, änderbar per Option.",
+            "terms": ["Wizard"]
+          },
+          "options": [
+            { "value": "10m", "label": "10 Minuten", "description": "Für kurze Rückfragen.", "consequence": "Längere Fragebögen brauchen die Option für mehr Zeit." },
+            { "value": "30m", "label": "30 Minuten", "description": "Genug für einen Fragebogen mit Kontext.", "consequence": "Wie in F-0018 beschrieben.", "recommended": true },
+            { "value": "60m", "label": "60 Minuten", "description": "Für Entscheidungen mit Nachlesen.", "consequence": "Der Agent wartet im schlimmsten Fall eine Stunde." }
+          ],
+          "allow_note": true
+        },
+        {
+          "id": "kinds_first",
+          "kind": "multi",
+          "label": "Welche Fragearten sollen im ersten Stand besonders gut sitzen?",
+          "context": {
+            "why": "Alle Arten sind eingeplant; was du zuerst brauchst, prüfen wir am gründlichsten.",
+            "origin": "Arten aus ADR-0009: single, multi, line, text, confirm, scale."
+          },
+          "options": [
+            { "value": "single", "label": "Einzelauswahl", "description": "Eine Antwort aus mehreren, mit Empfehlung.", "recommended": true },
+            { "value": "multi", "label": "Mehrfachauswahl", "description": "Mehrere Antworten mit Häkchen." },
+            { "value": "text", "label": "Freitext", "description": "Zeile oder längerer Text." },
+            { "value": "confirm", "label": "Ja/Nein", "description": "Kurze Bestätigung." },
+            { "value": "scale", "label": "Skala", "description": "Bewertung auf einer Skala." }
+          ],
+          "allow_other": true
+        }
+      ]
+    },
+    {
+      "id": "feedback",
+      "title": "Deine Rückmeldung",
+      "questions": [
+        {
+          "id": "wizard_rating",
+          "kind": "scale",
+          "label": "Wie zufrieden bist du mit diesem Wizard?",
+          "min": 1,
+          "max": 5,
+          "labels": { "1": "gar nicht", "3": "geht so", "5": "sehr" },
+          "context": {
+            "why": "Der Wizard ist ein erster Entwurf (T2). Deine Einschätzung entscheidet, ob wir vor T3 nachbessern.",
+            "terms": ["Wizard"]
+          },
+          "allow_note": true
+        },
+        {
+          "id": "remarks",
+          "kind": "text",
+          "label": "Möchtest du noch etwas anmerken?",
+          "context": {
+            "why": "Was nicht in die Fragen gepasst hat, landet hier – der Agent legt es bei Bedarf im Eingang ab."
+          }
+        }
+      ]
+    }
+  ]
+}

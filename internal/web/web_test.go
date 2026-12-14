@@ -1,0 +1,64 @@
+package web
+
+import (
+	"net/http"
+	"net/http/httptest"
+	"strings"
+	"testing"
+	"time"
+)
+
+func TestRoutes(t *testing.T) {
+	h, err := Handler(Config{Version: "test", RatePerMinute: 2})
+	if err != nil {
+		t.Fatal(err)
+	}
+	get := func(path string) *httptest.ResponseRecorder {
+		w := httptest.NewRecorder()
+		h.ServeHTTP(w, httptest.NewRequest(http.MethodGet, "https://ask.example"+path, nil))
+		return w
+	}
+	w := get("/ask")
+	if w.Code != 200 || !strings.Contains(w.Body.String(), "var MODE = 'link';") || !strings.Contains(w.Header().Get("Content-Security-Policy"), "connect-src 'none'") {
+		t.Errorf("/ask: %d %q", w.Code, w.Header().Get("Content-Security-Policy"))
+	}
+	w = get("/")
+	if w.Code != 200 || !strings.Contains(w.Body.String(), "https://ask.example/mcp") || !strings.Contains(w.Body.String(), "/ask#v1.") {
+		t.Errorf("/: %d", w.Code)
+	}
+	for _, p := range []string{"/datenschutz", "/privacy", "/healthz"} {
+		if w := get(p); w.Code != 200 {
+			t.Errorf("%s: %d", p, w.Code)
+		}
+	}
+	if w := get("/nope"); w.Code != 404 {
+		t.Errorf("/nope: %d", w.Code)
+	}
+	w = httptest.NewRecorder()
+	h.ServeHTTP(w, httptest.NewRequest(http.MethodOptions, "/mcp", nil))
+	if w.Code != http.StatusNoContent || w.Header().Get("Access-Control-Allow-Origin") != "*" {
+		t.Errorf("OPTIONS: %d", w.Code)
+	}
+	codes := []int{}
+	for i := 0; i < 3; i++ {
+		w := httptest.NewRecorder()
+		r := httptest.NewRequest(http.MethodPost, "/mcp", strings.NewReader(`{"jsonrpc":"2.0","id":1,"method":"ping"}`))
+		r.Header.Set("X-Forwarded-For", "1.2.3.4, 10.0.0.1")
+		h.ServeHTTP(w, r)
+		codes = append(codes, w.Code)
+	}
+	if codes[1] != 200 || codes[2] != http.StatusTooManyRequests {
+		t.Errorf("Ratenlimit: %v", codes)
+	}
+}
+
+func TestLimiterWindow(t *testing.T) {
+	l := newLimiter(1, time.Minute)
+	now := time.Now()
+	if !l.allow("a", now) || l.allow("a", now) || !l.allow("b", now) {
+		t.Error("Zählung je IP")
+	}
+	if !l.allow("a", now.Add(time.Minute)) {
+		t.Error("neues Fenster")
+	}
+}

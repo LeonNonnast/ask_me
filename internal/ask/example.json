@@ -1,0 +1,104 @@
+{
+  "schema": "leno.ask/1",
+  "title": "Planung des Teamausflugs",
+  "intro": {
+    "summary": "Bevor ich Angebote einhole, brauche ich ein paar Eckdaten von dir: Art des Ausflugs, Budget, Termin und was das Team auf keinen Fall möchte.",
+    "origin": "Im letzten Teammeeting wurde ein Ausflug im Frühjahr beschlossen; Ort und Rahmen sind noch offen."
+  },
+  "glossary": [
+    { "term": "Offsite", "definition": "Ein Arbeitstag außerhalb des Büros, meist mit Workshop und gemeinsamem Programm." },
+    { "term": "Budget pro Person", "definition": "Alle Kosten (Anreise, Programm, Essen) geteilt durch die Zahl der Teilnehmenden." }
+  ],
+  "steps": [
+    {
+      "id": "art",
+      "title": "Art des Ausflugs",
+      "questions": [
+        {
+          "id": "format",
+          "kind": "single",
+          "label": "Was für ein Ausflug soll es werden?",
+          "required": true,
+          "context": {
+            "why": "Davon hängt ab, welche Anbieter ich anfrage und wie viel Vorlauf wir brauchen.",
+            "terms": ["Offsite"]
+          },
+          "options": [
+            { "value": "offsite", "label": "Offsite mit Workshop", "description": "Halber Tag Arbeit, danach Programm.", "consequence": "Braucht einen Raum mit Technik.", "recommended": true },
+            { "value": "outdoor", "label": "Aktivität draußen", "description": "Wandern, Klettern, Kanu." },
+            { "value": "kultur", "label": "Kultur und Essen", "description": "Führung, danach gemeinsames Abendessen." }
+          ],
+          "allow_other": true,
+          "allow_note": true
+        },
+        {
+          "id": "workshop_thema",
+          "kind": "line",
+          "label": "Welches Thema soll der Workshop haben?",
+          "show_if": { "question": "format", "equals": "offsite" },
+          "context": { "why": "Damit ich passende Moderation anfragen kann." }
+        },
+        {
+          "id": "aktivitaeten",
+          "kind": "multi",
+          "label": "Welche Programmpunkte kommen in Frage?",
+          "context": { "why": "Ich stelle daraus zwei, drei Vorschläge zusammen." },
+          "options": [
+            { "value": "kochkurs", "label": "Kochkurs" },
+            { "value": "escape", "label": "Escape Room" },
+            { "value": "wanderung", "label": "Geführte Wanderung" },
+            { "value": "brauerei", "label": "Brauereiführung" }
+          ],
+          "allow_other": true
+        }
+      ]
+    },
+    {
+      "id": "rahmen",
+      "title": "Rahmen",
+      "questions": [
+        {
+          "id": "budget",
+          "kind": "range",
+          "label": "In welchem Rahmen liegt das Budget pro Person?",
+          "required": true,
+          "min": 0,
+          "max": 300,
+          "step": 10,
+          "unit": "€",
+          "context": {
+            "why": "Mit einer Spanne kann ich Angebote vergleichen, ohne zu früh auszuschließen.",
+            "terms": ["Budget pro Person"]
+          }
+        },
+        {
+          "id": "zufriedenheit",
+          "kind": "scale",
+          "label": "Wie wichtig ist dir, dass alle teilnehmen können?",
+          "min": 1,
+          "max": 5,
+          "labels": { "1": "nicht so wichtig", "5": "sehr wichtig" },
+          "context": { "why": "Bei hoher Wichtigkeit plane ich barrierearm und ohne Übernachtung." }
+        },
+        {
+          "id": "uebernachtung",
+          "kind": "confirm",
+          "label": "Darf der Ausflug eine Übernachtung haben?",
+          "context": { "why": "Eine Übernachtung erweitert die Ziele, kostet aber mehr und schließt manche aus." }
+        }
+      ]
+    },
+    {
+      "id": "rest",
+      "title": "Sonstiges",
+      "questions": [
+        {
+          "id": "no_gos",
+          "kind": "text",
+          "label": "Was sollte ich auf keinen Fall planen?",
+          "context": { "why": "Damit niemand mit einem unguten Gefühl hinfährt." }
+        }
+      ]
+    }
+  ]
+}
