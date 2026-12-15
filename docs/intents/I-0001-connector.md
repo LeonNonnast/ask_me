@@ -40,6 +40,11 @@ tasks:
     title: Logo √(?)² als Favicon, Icon-URL (/logo.png, /logo.svg), animiert auf der Startseite und in der Fragebogen-Seite
     duties: [code, test]
     covers: [AC-06, AC-07]
+    status: done
+  - id: T8
+    title: Logo-Animation der Startseite ruhiger: Kachel kommt, kein Flackern, kein Punkt vor dem Haken
+    duties: [code]
+    covers: [AC-06]
     status: review
 ---
 

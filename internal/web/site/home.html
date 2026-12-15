@@ -5,6 +5,10 @@
 /* Logo √(?)², animiert von static/logo.js; ohne Skript steht es still */
 .hero .logo { display:block; width:clamp(76px,9vw,104px); height:auto; margin:0 auto 28px; cursor:default; }
 .hero .logo .mk-check { opacity:0; }
+/* Bis logo.js übernimmt, bleibt das Logo verborgen; fehlt das Skript, erscheint es nach kurzer Zeit still */
+.hero .logo { animation:logo-still .4s 1.6s both; }
+@keyframes logo-still { from { opacity:0; } to { opacity:1; } }
+@media (prefers-reduced-motion: reduce) { .hero .logo { animation:none; } }
 .hero h1 { font-size:clamp(44px,8.4vw,100px); line-height:.98; letter-spacing:-.05em; margin:0 auto 26px; max-width:12ch; font-weight:500; }
 .hero .lead { max-width:36em; margin:0 auto; font-size:clamp(18px,2.3vw,21px); color:var(--text); }
 .hero .actions { justify-content:center; }
