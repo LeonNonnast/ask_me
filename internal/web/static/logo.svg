@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+<title>ask me</title>
+<rect width="100" height="100" rx="22" fill="#1d1c1a"/>
+<g transform="translate(50 50) scale(.86) translate(-50 -43.5)" stroke="#f6f3ed" stroke-linecap="round" stroke-linejoin="round">
+<path d="M13 55 L20 51 L30 75 L42 26 L72 26" stroke-width="6.2"/>
+<path d="M48 43 C48 34 66 33 66 42 C66 49 57 50 57 59" stroke-width="6.2"/>
+<circle cx="57" cy="69.5" r="4" fill="#f6f3ed" stroke="none"/>
+<path d="M77.5 15.5 C77.5 10.5 87.5 10.5 87.5 15.5 C87.5 20 79 23 77.5 28 L88 28" stroke-width="4.2"/>
+</g>
+</svg>

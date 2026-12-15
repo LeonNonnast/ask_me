@@ -2,6 +2,9 @@
 /* ---------- Start ---------- */
 .hero { padding-top:clamp(56px,11vh,120px); padding-bottom:40px; text-align:center; }
 .hero .eyebrow { margin:0 auto 22px; }
+/* Logo √(?)², animiert von static/logo.js; ohne Skript steht es still */
+.hero .logo { display:block; width:clamp(76px,9vw,104px); height:auto; margin:0 auto 28px; cursor:default; }
+.hero .logo .mk-check { opacity:0; }
 .hero h1 { font-size:clamp(44px,8.4vw,100px); line-height:.98; letter-spacing:-.05em; margin:0 auto 26px; max-width:12ch; font-weight:500; }
 .hero .lead { max-width:36em; margin:0 auto; font-size:clamp(18px,2.3vw,21px); color:var(--text); }
 .hero .actions { justify-content:center; }
@@ -195,6 +198,7 @@
 
 {{define "content"}}
 <section class="hero wide">
+<svg class="mark logo" viewBox="0 0 100 100" role="img" aria-label="ask me: Wurzel aus Fragezeichen, zum Quadrat"><rect class="mk-tile" width="100" height="100" rx="22"/><g transform="translate(50 50) scale(.86) translate(-50 -43.5)"><path class="mk-ink mk-root" d="M13 55 L20 51 L30 75 L42 26 L72 26" stroke-width="6.2"/><g class="mk-q"><path class="mk-ink" d="M48 43 C48 34 66 33 66 42 C66 49 57 50 57 59" stroke-width="6.2"/><circle class="mk-dot" cx="57" cy="69.5" r="4"/></g><path class="mk-ink mk-check" d="M46 51 L54.5 60 L68 38" stroke-width="6.2"/><path class="mk-ink mk-sq" d="M77.5 15.5 C77.5 10.5 87.5 10.5 87.5 15.5 C87.5 20 79 23 77.5 28 L88 28" stroke-width="4.2"/></g></svg>
 <p class="eyebrow">Für Claude und andere KI-Assistenten</p>
 <h1>Gute Fragen.<br><em>Gute Antworten.</em></h1>
 <p class="lead">ask me macht aus den Rückfragen deines KI-Assistenten ein kurzes, ruhiges Formular direkt im Chat: mit Einleitung, Erklärungen zu jedem Begriff und dem Hintergrund, den du zum Entscheiden brauchst. Du klickst statt zu tippen, und er weiß danach genau, was du willst.</p>
@@ -325,4 +329,5 @@
 
 {{define "scripts"}}<script src="/static/vendor/gsap.min.js" defer></script>
 <script src="/static/vendor/ScrollTrigger.min.js" defer></script>
-<script src="/static/story.js" defer></script>{{end}}
+<script src="/static/story.js" defer></script>
+<script src="/static/logo.js" defer></script>{{end}}

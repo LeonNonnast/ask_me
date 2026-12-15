@@ -31,6 +31,16 @@ func TestRoutes(t *testing.T) {
 			t.Errorf("%s: %d", p, w.Code)
 		}
 	}
+	// Logo: feste Adressen für Icon-URL und Favicon, auch von fremden Seiten ladbar
+	for p, ctype := range map[string]string{"/logo.svg": "image/svg+xml", "/logo.png": "image/png", "/favicon.svg": "image/svg+xml", "/favicon.ico": "image/x-icon", "/apple-touch-icon.png": "image/png", "/static/logo.js": ""} {
+		w := get(p)
+		if w.Code != 200 || (ctype != "" && w.Header().Get("Content-Type") != ctype) {
+			t.Errorf("%s: %d %q", p, w.Code, w.Header().Get("Content-Type"))
+		}
+	}
+	if body := get("/").Body.String(); !strings.Contains(body, `class="mark logo"`) || !strings.Contains(body, `href="/favicon.svg"`) {
+		t.Errorf("/: Logo oder Favicon fehlt")
+	}
 	if w := get("/privacy"); w.Code != http.StatusMovedPermanently || w.Header().Get("Location") != "/datenschutz" {
 		t.Errorf("/privacy: %d %s", w.Code, w.Header().Get("Location"))
 	}

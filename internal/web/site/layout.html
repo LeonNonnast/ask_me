@@ -12,7 +12,9 @@
 <meta property="og:url" content="{{.Base}}{{.Path}}">
 <meta property="og:image" content="{{.Base}}/static/wizard.png">
 <meta name="theme-color" content="#f6f3ed">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d1c1a'/%3E%3Ctext x='16' y='23.5' font-family='Georgia,serif' font-style='italic' font-size='21' text-anchor='middle' fill='%23f6f3ed'%3E%3F%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/static/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* Schriften: selbst ausgeliefert, kein Drittanbieter (static/vendor/README.md) */
@@ -47,8 +49,11 @@ p, li { max-width:66ch; }
 header.top { position:sticky; top:0; z-index:20; background:color-mix(in srgb, var(--bg) 88%, transparent); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border-bottom:1px solid transparent; }
 header.top.lined, .page header.top { border-bottom-color:var(--line); }
 header.top .bar { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:64px; max-width:1160px; margin:0 auto; padding:0 24px; }
-.brand { display:inline-flex; align-items:baseline; gap:8px; text-decoration:none; font:600 21px/1 var(--display); color:var(--ink); letter-spacing:-.04em; }
+.brand { display:inline-flex; align-items:center; gap:8px; text-decoration:none; font:600 21px/1 var(--display); color:var(--ink); letter-spacing:-.04em; }
 .brand i { font-style:normal; color:var(--muted); }
+/* Logo √(?)²: Quelle static/logo.svg; hier eingebettet, damit es den Farben folgt */
+.mark { flex:none; width:28px; height:28px; display:block; }
+.mark .mk-tile { fill:var(--ink); } .mark .mk-ink { stroke:var(--bg); fill:none; stroke-linecap:round; stroke-linejoin:round; } .mark .mk-dot { fill:var(--bg); }
 .brand small { font:400 13px var(--sans); color:var(--muted); letter-spacing:0; }
 nav.main { display:flex; align-items:center; gap:26px; font-size:15px; }
 nav.main a { text-decoration:none; color:var(--muted); }
@@ -99,7 +104,7 @@ blockquote { margin:24px 0; padding:2px 0 2px 18px; border-left:2px solid var(--
 <body class="{{if eq .Path "/"}}home{{else}}page{{end}}">
 <a class="skip" href="#inhalt">Zum Inhalt</a>
 <header class="top"><div class="bar">
-<a class="brand" href="/">ask <i>me</i> <small>bessere Rückfragen für deinen KI-Assistenten</small></a>
+<a class="brand" href="/">{{template "mark"}}<span>ask <i>me</i></span> <small>bessere Rückfragen für deinen KI-Assistenten</small></a>
 <nav class="main" aria-label="Hauptnavigation">
 <a class="hide-s" href="/#geschichte">So geht’s</a>
 <a href="/vertrauen"{{if eq .Path "/vertrauen"}} aria-current="page"{{end}}>Vertrauen</a>
@@ -111,7 +116,7 @@ blockquote { margin:24px 0; padding:2px 0 2px 18px; border-left:2px solid var(--
 {{template "content" .}}
 </div>{{end}}</main>
 <footer class="bottom"><div class="wide cols">
-<div><a class="brand" href="/">ask <i>me</i></a><div>Kostenlos, ohne Konto, ohne Datenbank.<br>Betrieben von {{.Operator}} · Version {{.Version}}</div></div>
+<div><a class="brand" href="/">{{template "mark"}}<span>ask <i>me</i></span></a><div>Kostenlos, ohne Konto, ohne Datenbank.<br>Betrieben von {{.Operator}} · Version {{.Version}}</div></div>
 <nav aria-label="Rechtliches und Hilfe">
 <a href="/vertrauen">Vertrauen und Sicherheit</a><a href="/datenschutz">Datenschutz</a><a href="/impressum">Impressum</a><a href="/docs">Doku</a><a href="{{.Repo}}">Quellcode (MIT)</a><a href="{{.Repo}}/issues">Fehler melden</a>
 </nav>
@@ -119,3 +124,5 @@ blockquote { margin:24px 0; padding:2px 0 2px 18px; border-left:2px solid var(--
 {{block "scripts" .}}{{end}}
 </body>
 </html>{{end}}
+
+{{define "mark"}}<svg class="mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect class="mk-tile" width="100" height="100" rx="22"/><g transform="translate(50 50) scale(.86) translate(-50 -43.5)"><path class="mk-ink" d="M13 55 L20 51 L30 75 L42 26 L72 26" stroke-width="6.2"/><path class="mk-ink" d="M48 43 C48 34 66 33 66 42 C66 49 57 50 57 59" stroke-width="6.2"/><circle class="mk-dot" cx="57" cy="69.5" r="4"/><path class="mk-ink" d="M77.5 15.5 C77.5 10.5 87.5 10.5 87.5 15.5 C87.5 20 79 23 77.5 28 L88 28" stroke-width="4.2"/></g></svg>{{end}}

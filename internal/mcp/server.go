@@ -240,12 +240,23 @@ func (s *Server) initialize(c *call, params json.RawMessage) (any, *rpcError) {
 			"extensions": map[string]any{uiExtension: map[string]any{"mimeTypes": []string{AppMIME}}},
 		},
 		"serverInfo": map[string]any{
-			"name":    s.Name,
-			"title":   "ask me",
-			"version": s.Version,
+			"name":       s.Name,
+			"title":      "ask me",
+			"version":    s.Version,
+			"websiteUrl": c.baseURL,
+			"icons":      icons(c.baseURL),
 		},
 		"instructions": instructions,
 	}, nil
+}
+
+// icons zeigt Clients und Verzeichnissen das Logo √(?)² (MCP 2025-11-25,
+// Implementation.icons). Die Dateien liefert internal/web unter / aus.
+func icons(base string) []map[string]any {
+	return []map[string]any{
+		{"src": base + "/logo.svg", "mimeType": "image/svg+xml", "sizes": []string{"any"}},
+		{"src": base + "/logo.png", "mimeType": "image/png", "sizes": []string{"512x512"}},
+	}
 }
 
 const instructions = `ask me zeigt dem Menschen einen Fragebogen (leno.ask/1) als Wizard: eine Frage je Seite, Kontext hinter „?“, Übersicht vor dem Absenden. Nutze es, wenn du mehr als drei Fragen hast, Freitext neben Auswahl brauchst, Fragen von früheren Antworten abhängen oder der Mensch zum Entscheiden Hintergrund braucht. Schema: Werkzeug ask_schema. Die Antworten kommen als nächste Nachricht des Menschen (leno.ask.answers/1). Der Server speichert weder Fragen noch Antworten.`
