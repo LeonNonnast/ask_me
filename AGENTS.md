@@ -9,9 +9,9 @@ ask me ist ein öffentlicher, zustandsloser MCP-Connector: Ein Agent schickt ein
 | Ordner | Inhalt |
 | --- | --- |
 | `cmd/askme/` | Einstieg des Dienstes; liest `PORT`, `ASK_PUBLIC_URL`, `ASK_RATE_PER_MINUTE` |
-| `internal/ask/` | Prüfung von Fragebogen und Antworten (aus leno_plugin übernommen, um `range` erweitert), Link-Fragment, Schriften `fonts/` (Newsreader, Inter; die Website liefert sie aus, die Seite bettet sie ein), eingebettete Seite `page.html`, Schema-Text `schema.md`, Beispiel `example.json` |
+| `internal/ask/` | Prüfung von Fragebogen und Antworten (aus leno_plugin übernommen, um `range` erweitert), Link-Fragment, Schrift `fonts/` (Geist; die Website liefert sie aus, die Seite bettet sie ein), eingebettete Seite `page.html`, Schema-Text `schema.md`, Beispiel `example.json` |
 | `internal/mcp/` | MCP-Server (JSON-RPC 2.0 über Streamable HTTP, zustandslos) mit den Werkzeugen und der UI-Resource |
-| `internal/web/` | HTTP-Routen und öffentliche Seiten nach dem Vorbild von taskflow-hub: `/` (Start), `/docs`, `/vertrauen`, `/impressum`, `/datenschutz`, für Agenten `/start.md`, `/llms.txt`, `/schema.md`; Vorlagen in `site/`, Bild, Geschichte der Startseite (`story.js`) und GSAP (`vendor/`, Herkunft in `vendor/README.md`) in `static/`; Ratenlimit |
+| `internal/web/` | HTTP-Routen und öffentliche Seiten nach dem Vorbild von taskflow-hub: `/` (Start), `/docs`, `/vertrauen`, `/impressum`, `/datenschutz`, für Agenten `/start.md`, `/llms.txt`, `/schema.md`; Vorlagen in `site/`, Bild, Logo √(?)² (`logo.svg` als Quelle, daraus `logo.png`, `favicon.ico`, `apple-touch-icon.png`; Adressen `/logo.png`, `/logo.svg`, `/favicon.*`; Animation `logo.js`), Geschichte der Startseite (`story.js`) und GSAP (`vendor/`, Herkunft in `vendor/README.md`) in `static/`; Ratenlimit |
 | `docs/` | `adr/` (Entscheidungen), `features/` (Verhalten und Akzeptanzkriterien), `intents/` (Vorhaben mit Tasks), Pfade in [leno.yaml](leno.yaml) |
 | `Dockerfile`, `railway.json` | Build und Betrieb auf Railway |
 
@@ -23,7 +23,7 @@ ask me ist ein öffentlicher, zustandsloser MCP-Connector: Ein Agent schickt ein
 - Kein State beim Server: keine Datenbank, keine Konten, keine Inhalte in Logs. Wer davon abweichen will, braucht ein ADR.
 - Eine Information, ein Ort: verlinken statt kopieren. Das Schema beschreibt `internal/ask/schema.md`; Werkzeuge und Seiten verweisen darauf.
 - Änderungen an `internal/ask/` (Prüfung, Seite) möglichst auch nach `leno_plugin` zurückführen, damit beide Seiten dasselbe Schema sprechen.
-- Ruhiges Design: warmes Papierweiß, dunkle Tinte, Graphit-Akzente, kein Blau, keine Karten und Schatten, Newsreader für Überschriften und Fragen, Inter für Text und Bedienung.
+- Ruhiges Design: warmes Papierweiß, dunkle Tinte, Graphit-Akzente, kein Blau, keine Karten und Schatten, eine serifenlose Schrift (Geist) für alles.
 
 ## Prüfen
 

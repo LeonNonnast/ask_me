@@ -2,6 +2,7 @@ package mcp
 
 import (
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -62,6 +63,9 @@ func TestInitializeSession(t *testing.T) {
 	}
 	if r.Result["protocolVersion"] != "2025-06-18" {
 		t.Errorf("Version %v", r.Result["protocolVersion"])
+	}
+	if info, _ := r.Result["serverInfo"].(map[string]any); info == nil || !strings.Contains(fmt.Sprint(info["icons"]), "/logo.png") {
+		t.Errorf("serverInfo ohne Logo: %v", r.Result["serverInfo"])
 	}
 	w, r = post(t, s, "", `{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"1999-01-01","capabilities":{}}}`)
 	if got := w.Header().Get("Mcp-Session-Id"); !strings.HasPrefix(got, "plain.") {

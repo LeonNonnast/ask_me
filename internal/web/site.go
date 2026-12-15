@@ -5,6 +5,7 @@ import (
 	"embed"
 	"html/template"
 	"net/http"
+	"path/filepath"
 	texttemplate "text/template"
 
 	"github.com/LeonNonnast/ask_me/internal/ask"
@@ -34,6 +35,17 @@ const (
 	sitePageCSP = "default-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
 	homePageCSP = "default-src 'none'; script-src 'self'; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
 )
+
+// brandFiles ordnet die festen Adressen des Logos den Dateien in static/ zu.
+var brandFiles = map[string]string{
+	"/logo.svg":             "logo.svg",
+	"/logo.png":             "logo.png",
+	"/favicon.svg":          "logo.svg",
+	"/favicon.ico":          "favicon.ico",
+	"/apple-touch-icon.png": "apple-touch-icon.png",
+}
+
+var brandTypes = map[string]string{".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon"}
 
 type page struct {
 	path, file, title, description string
@@ -149,6 +161,23 @@ func (s *site) register(mux *http.ServeMux) {
 		w.Header().Set("Cache-Control", "public, max-age=300")
 		_, _ = w.Write([]byte(ask.SchemaText()))
 	})
+	// Logo unter festen Adressen: Icon-URL für Verzeichnisse (/logo.png,
+	// /logo.svg) und Favicon der Domain, auch für Dienste, die nur /favicon.ico
+	// fragen. Quelle ist static/logo.svg, die PNG-Dateien sind daraus gerendert.
+	for path, file := range brandFiles {
+		file := file
+		mux.HandleFunc(path, func(w http.ResponseWriter, r *http.Request) {
+			b, err := staticFS.ReadFile("static/" + file)
+			if err != nil {
+				http.NotFound(w, r)
+				return
+			}
+			w.Header().Set("Content-Type", brandTypes[filepath.Ext(file)])
+			w.Header().Set("Cache-Control", "public, max-age=86400")
+			w.Header().Set("Access-Control-Allow-Origin", "*")
+			_, _ = w.Write(b)
+		})
+	}
 	static := http.FileServer(http.FS(staticFS))
 	fonts := http.StripPrefix("/static/", http.FileServer(http.FS(ask.Fonts)))
 	mux.HandleFunc("/static/", func(w http.ResponseWriter, r *http.Request) {

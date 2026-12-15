@@ -31,6 +31,16 @@ tasks:
     duties: [code, docs, test]
     covers: [AC-06, AC-07]
     status: done
+  - id: T6
+    title: Schrift Geist statt Newsreader und Inter; Geschichte zeigt Einleitung, Hintergrund hinter „?“, Glossar und Bestätigen
+    duties: [code, docs, test]
+    covers: [AC-06, AC-07]
+    status: done
+  - id: T7
+    title: Logo √(?)² als Favicon, Icon-URL (/logo.png, /logo.svg), animiert auf der Startseite und in der Fragebogen-Seite
+    duties: [code, test]
+    covers: [AC-06, AC-07]
+    status: review
 ---
 
 ## Bezug und Änderung
