@@ -14,7 +14,7 @@
   function $$(sel, root) { return Array.prototype.slice.call((root || story).querySelectorAll(sel)); }
 
   /* --- Start: leise hereinkommen --- */
-  gsap.from('.hero > *', { y: 22, opacity: 0, duration: 1, ease: 'power3.out', stagger: 0.08 });
+  gsap.from('.hero > :not(.logo)', { y: 22, opacity: 0, duration: 1, ease: 'power3.out', stagger: 0.08 });
   $$('.intro p, .promise h2 span, .three > div, .who-list > li, .setup-grid > *, .final > *', document).forEach(function (el) {
     gsap.from(el, { y: 28, opacity: 0, duration: 0.9, ease: 'power3.out',
       scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
