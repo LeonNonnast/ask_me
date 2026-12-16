@@ -4,10 +4,10 @@ id: F-0001
 # Feature: Fragebogen-Connector
 
 ## Verhalten und Nutzen
-Als jemand, dem ein Agent in Claude Fragen stellt, beantworte ich sie in einem ruhigen Formular direkt im Chat statt im Fließtext: eine Frage je Seite, mit dem Hintergrund, den ich zum Entscheiden brauche, und einer Übersicht vor dem Absenden. Die Antworten landen als Nachricht im Chat, und der Agent arbeitet damit weiter. Niemand außer meinem Client sieht die Antworten. Problem und Richtung: [CONCEPT.md](../../CONCEPT.md).
+Als jemand, dem ein Agent in Claude Fragen stellt, beantworte ich sie in einem ruhigen Formular direkt im Chat statt im Fließtext: eine Frage je Seite, mit dem Hintergrund, den ich zum Entscheiden brauche, und einer Übersicht vor dem Absenden. Die Antworten landen als Nachricht im Chat, und der Agent arbeitet damit weiter. Die Antworten erreichen den Server von ask me nie; die Fragen sieht er zur Prüfung. Problem und Richtung: [CONCEPT.md](../../CONCEPT.md).
 
 ## Umfang und Grenzen
-- MCP-Server unter `/mcp` (Streamable HTTP, zustandslos, ohne Anmeldung) mit `ask`, `ask_schema`, `ask_check`, `ask_check_answers` ([ADR-0001](../adr/ADR-0001-stateless-transport.md)).
+- MCP-Server unter `/mcp` (Streamable HTTP, zustandslos, ohne Anmeldung) mit `ask`, `ask_schema`, `ask_check` ([ADR-0001](../adr/ADR-0001-stateless-transport.md)); kein Werkzeug nimmt Antworten an ([ADR-0003](../adr/ADR-0003-answers-never-reach-server.md)).
 - Schema `leno.ask/1` mit den Arten aus leno_plugin und `range` ([ADR-0002](../adr/ADR-0002-range-kind.md)); „Andere Antwort“ und Notiz je Frage.
 - Weg A: MCP App im Chat, Antworten per `ui/message`. Weg D: Link `/ask#…`, Antworten zum Kopieren.
 - Ruhiges Design (Papierweiß, Tinte, Graphit, Serifen für Fragen), hell und dunkel nach Client bzw. System.
@@ -18,10 +18,12 @@ Nicht dazu: Speichern, Konten, mehrere Personen, Briefkasten (Weg E), Elicitatio
 - AC-01: `ask` mit einem gültigen Fragebogen liefert in einem Client mit MCP Apps den Hinweis auf das Formular und keinen Link; ohne Apps einen Link `/ask#v1.…`.
 - AC-02: Ein ungültiger Fragebogen liefert `isError` mit Fundstellen (z. B. `steps[0].questions[1].context.why fehlt`).
 - AC-03: Die App zeigt den Fragebogen aus `ui/notifications/tool-input` und schickt nach dem Absenden eine Nachricht mit Zusammenfassung und `leno.ask.answers/1` per `ui/message`.
-- AC-04: Die Linkseite entpackt den Fragebogen aus dem Fragment, prüft die Prüfsumme und zeigt nach dem Absenden einen Antwortblock zum Kopieren, den `ask_check_answers` annimmt.
+- AC-04: Die Linkseite entpackt den Fragebogen aus dem Fragment, prüft die Prüfsumme und zeigt nach dem Absenden einen geprüften Antwortblock zum Kopieren; seine Kopfzeile nennt die Prüfsumme, die auch `ask` zurückgibt.
 - AC-05: `range` prüft Grenzen, Raster und von ≤ bis; die Antwort trägt `from`, `to` und eine Beschriftung mit Einheit.
 - AC-06: Die Seite enthält keinen Netzzugriff (kein `fetch`, keine externen Adressen); `/ask` sendet `connect-src 'none'`.
 - AC-07: Der Server speichert nichts und protokolliert nur Methode, Pfad, Status und Dauer.
+- AC-08: Kein Werkzeug nimmt Antworten an; `tools/call` mit `ask_check_answers` ist ein Fehler.
+- AC-09: `/healthz`, `serverInfo.version` und die Fußzeile der Seiten nennen den Commit, der live läuft.
 
 ## Grenzfälle und Fehlerfälle
 | Situation | Erwartetes Verhalten |

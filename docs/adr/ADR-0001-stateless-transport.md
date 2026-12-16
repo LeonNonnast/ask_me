@@ -25,7 +25,7 @@ Wie der Server ohne State weiß, ob der Client Apps kann: Bei `initialize` melde
 Die Seite ist für alle Fragebögen dieselbe (`internal/ask/page.html`, Modus `app` oder `link`). Sie hat keinen Netzzugriff: als App ohne CSP-Ausnahmen (`connectDomains`, `resourceDomains` leer), unter `/ask` mit `connect-src 'none'`.
 
 ## Folgen und Neubewertung
-- Werkzeuge: `ask`, `ask_schema`, `ask_check`, `ask_check_answers` – alle `readOnlyHint`.
+- Werkzeuge: `ask`, `ask_schema`, `ask_check` – alle `readOnlyHint`. `ask_check_answers` gab es zuerst auch; entfernt mit [ADR-0003](ADR-0003-answers-never-reach-server.md).
 - Claude nimmt per `ui/message` höchstens 8.000 Zeichen an. Die Seite schickt Zusammenfassung und kompaktes JSON; wird es zu lang, nur das JSON, sonst einen Hinweis und die vollständigen Antworten per `ui/update-model-context`.
 - Der Link kann lang werden (1–4 KB für übliche Fragebögen); das Modell muss ihn unverändert ausgeben. Die Prüfsumme erkennt Fehler, verhindert sie aber nicht.
 - Neu bewerten, wenn Kopieren im Alltag stört (dann E), wenn Claude `ui/message` anders behandelt als erwartet oder wenn die Protokollversion 2026-07-28 (ohne `initialize`) die Kennung ablöst.

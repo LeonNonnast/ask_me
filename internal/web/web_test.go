@@ -103,3 +103,29 @@ func TestLimiterWindow(t *testing.T) {
 		t.Error("neues Fenster")
 	}
 }
+
+// TestCommit prüft, dass der Live-Stand sichtbar ist: /healthz, Fußzeile, serverInfo.
+func TestCommit(t *testing.T) {
+	const c = "827b1ff3b82aaf6add20675c78a204fdd7e76344"
+	h, err := Handler(Config{Version: "v1", Commit: c})
+	if err != nil {
+		t.Fatal(err)
+	}
+	w := httptest.NewRecorder()
+	h.ServeHTTP(w, httptest.NewRequest(http.MethodGet, "https://ask.example/healthz", nil))
+	if !strings.HasPrefix(w.Body.String(), "ok\n") || !strings.Contains(w.Body.String(), "commit "+c) {
+		t.Errorf("/healthz: %q", w.Body.String())
+	}
+	w = httptest.NewRecorder()
+	h.ServeHTTP(w, httptest.NewRequest(http.MethodGet, "https://ask.example/vertrauen", nil))
+	if !strings.Contains(w.Body.String(), Repo+"/tree/"+c) {
+		t.Error("/vertrauen verlinkt den Live-Commit nicht")
+	}
+	w = httptest.NewRecorder()
+	r := httptest.NewRequest(http.MethodPost, "https://ask.example/mcp", strings.NewReader(`{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{}}}`))
+	r.Header.Set("Content-Type", "application/json")
+	h.ServeHTTP(w, r)
+	if !strings.Contains(w.Body.String(), `"version":"v1+827b1ff3b82a"`) {
+		t.Errorf("serverInfo: %s", w.Body.String())
+	}
+}

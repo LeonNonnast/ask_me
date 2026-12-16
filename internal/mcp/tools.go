@@ -54,7 +54,8 @@ func tools() []any {
 				"Arten: single, multi, line, text, confirm, scale, range (von–bis); optional „Andere Antwort“ (allow_other), Notiz (allow_note), Bedingungen (show_if). " +
 				"Nutze es statt Fragen im Fließtext, wenn es mehr als drei Fragen sind, Freitext neben Auswahl gebraucht wird oder der Mensch Hintergrund zum Entscheiden braucht. " +
 				"Die Antworten kommen als nächste Nachricht des Menschen (leno.ask.answers/1); stelle die Fragen danach nicht noch einmal. " +
-				"Kann der Client keine Oberfläche zeigen, liefert das Werkzeug einen Link; der Mensch fügt die Antworten dann selbst ein. Aufbau des Fragebogens: ask_schema.",
+				"Kann der Client keine Oberfläche zeigen, liefert das Werkzeug einen Link; der Mensch fügt die Antworten dann selbst ein. " +
+				"Der Server sieht den Fragebogen zur Prüfung im Klartext, die Antworten nie: Schreib keine Geheimnisse in Fragebögen. Aufbau des Fragebogens: ask_schema.",
 			"inputSchema": map[string]any{
 				"type":     "object",
 				"required": []string{"questionnaire"},
@@ -90,24 +91,6 @@ func tools() []any {
 				"properties": map[string]any{"questionnaire": questionnaireSchema()},
 			},
 			"annotations": readOnly("Fragebogen prüfen"),
-		},
-		map[string]any{
-			"name":  "ask_check_answers",
-			"title": "Antworten prüfen",
-			"description": "Prüft eingefügte Antworten (leno.ask.answers/1) gegen den Fragebogen: Kennungen, Arten, Pflichtfragen, Bedingungen. " +
-				"Gibt die Antworten geordnet und mit den Beschriftungen aus dem Fragebogen zurück. Nützlich nach dem Link-Weg, wenn der Mensch den Antwortblock eingefügt hat.",
-			"inputSchema": map[string]any{
-				"type":     "object",
-				"required": []string{"questionnaire", "answers"},
-				"properties": map[string]any{
-					"questionnaire": questionnaireSchema(),
-					"answers": map[string]any{
-						"description": "Die Antworten als Objekt oder als JSON-Text, so wie der Mensch sie eingefügt hat.",
-						"type":        []string{"object", "string"},
-					},
-				},
-			},
-			"annotations": readOnly("Antworten prüfen"),
 		},
 	}
 }
@@ -179,8 +162,6 @@ func (s *Server) callTool(c *call, params json.RawMessage) (any, *rpcError) {
 			return res, nil
 		}
 		return toolResult(fmt.Sprintf("Der Fragebogen „%s“ ist gültig: %d Schritte, %d Fragen.", form.Title, form.Steps, len(form.Questions)), false), nil
-	case "ask_check_answers":
-		return toolCheckAnswers(p.Arguments), nil
 	}
 	return nil, &rpcError{codeInvalidParams, "unbekanntes Werkzeug " + p.Name}
 }
@@ -241,9 +222,10 @@ func (s *Server) toolAsk(c *call, args map[string]json.RawMessage) map[string]an
 	switch {
 	case delivery == "link":
 		text = fmt.Sprintf("Gib dem Menschen diesen Link zum Fragebogen „%s“ (%d Fragen), vollständig und unverändert:\n\n%s\n\n"+
-			"Der Fragebogen steht im Teil nach „#“; der Browser schickt ihn nie an den Server. "+
+			"Der Fragebogen steht im Teil nach „#“; der Browser schickt ihn beim Öffnen nicht an den Server. "+
 			"Nach dem Absenden kopiert der Mensch einen Antwortblock (leno.ask.answers/1) in den Chat. "+
-			"Prüfe ihn bei Bedarf mit ask_check_answers. Prüfsumme des Fragebogens: %s.", form.Title, n, link, form.Checksum())
+			"Die Seite hat die Antworten schon geprüft und beschriftet; die Antworten erreichen diesen Server nie. "+
+			"Die Kopfzeile des Blocks nennt die Prüfsumme des Fragebogens; sie muss %s sein.", form.Title, n, link, form.Checksum())
 	case c.ui == uiYes || delivery == "app":
 		text = fmt.Sprintf("Der Fragebogen „%s“ (%d Fragen) wird dem Menschen jetzt im Chat als Formular angezeigt. "+
 			"Warte auf die Antworten: Sie kommen als nächste Nachricht des Menschen (leno.ask.answers/1). Stelle die Fragen nicht noch einmal im Text. "+
@@ -251,7 +233,7 @@ func (s *Server) toolAsk(c *call, args map[string]json.RawMessage) map[string]an
 	default: // Fähigkeit unbekannt oder nicht gemeldet: beides nennen; der Host zeigt die App trotzdem, wenn er kann
 		text = fmt.Sprintf("Der Fragebogen „%s“ (%d Fragen) ist gültig. Zeigt dein Client Oberflächen (MCP Apps), sieht der Mensch ihn jetzt als Formular im Chat, "+
 			"und die Antworten kommen als nächste Nachricht (leno.ask.answers/1). Sonst gib dem Menschen diesen Link, vollständig und unverändert:\n\n%s\n\n"+
-			"Nach dem Absenden fügt der Mensch einen Antwortblock in den Chat ein; prüfen mit ask_check_answers.", form.Title, n, link)
+			"Nach dem Absenden fügt der Mensch einen Antwortblock in den Chat ein, den die Seite schon geprüft hat; seine Kopfzeile nennt die Prüfsumme %s.", form.Title, n, link, form.Checksum())
 	}
 	var q any
 	_ = json.Unmarshal(form.Raw(), &q)
@@ -259,47 +241,4 @@ func (s *Server) toolAsk(c *call, args map[string]json.RawMessage) map[string]an
 	r["structuredContent"] = map[string]any{"title": form.Title, "questions": n, "checksum": form.Checksum()}
 	r["_meta"] = map[string]any{metaQuestionnaire: q}
 	return r
-}
-
-func toolCheckAnswers(args map[string]json.RawMessage) map[string]any {
-	form, res := parseForm(args["questionnaire"])
-	if form == nil {
-		return res
-	}
-	raw := questionnaireBytes(args["answers"])
-	if len(raw) == 0 {
-		return toolResult("answers fehlt.", true)
-	}
-	raw = extractJSON(raw)
-	out, err := form.Answers(raw)
-	if err != nil {
-		return toolResult("Die Antworten passen nicht zum Fragebogen: "+err.Error(), true)
-	}
-	var v any
-	_ = json.Unmarshal(out, &v)
-	r := toolResult("Die Antworten sind gültig:\n\n"+string(out), false)
-	if m, ok := v.(map[string]any); ok {
-		r["structuredContent"] = m
-	}
-	return r
-}
-
-// extractJSON holt das JSON-Objekt aus einem eingefügten Antwortblock
-// (Kopfzeile, Zusammenfassung, ```json … ```); reines JSON bleibt, wie es ist.
-func extractJSON(b []byte) []byte {
-	t := bytes.TrimSpace(b)
-	if len(t) > 0 && t[0] == '{' {
-		return t
-	}
-	s := string(t)
-	if i := strings.Index(s, "```json"); i >= 0 {
-		rest := s[i+len("```json"):]
-		if j := strings.Index(rest, "```"); j >= 0 {
-			return []byte(strings.TrimSpace(rest[:j]))
-		}
-	}
-	if i, j := strings.Index(s, "{"), strings.LastIndex(s, "}"); i >= 0 && j > i {
-		return []byte(s[i : j+1])
-	}
-	return t
 }

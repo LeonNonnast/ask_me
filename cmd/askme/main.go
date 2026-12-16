@@ -3,7 +3,8 @@
 //
 // Umgebung: PORT (Standard 8080), ASK_PUBLIC_URL (öffentliche Adresse, sonst
 // aus der Anfrage), ASK_RATE_PER_MINUTE (Anfragen je IP und Minute an /mcp,
-// Standard 120, 0 schaltet ab).
+// Standard 120, 0 schaltet ab), RAILWAY_GIT_COMMIT_SHA (Commit des Builds,
+// falls nicht beim Bauen eingetragen).
 package main
 
 import (
@@ -23,6 +24,10 @@ import (
 // version setzt der Build per -ldflags "-X main.version=…".
 var version = "dev"
 
+// commit ist der Git-Commit des Builds (-X main.commit=…); die Seiten und
+// /healthz zeigen ihn, damit sich der Live-Stand mit dem Code vergleichen lässt.
+var commit = ""
+
 func main() {
 	logger := log.New(os.Stdout, "", log.LstdFlags|log.LUTC)
 	rate := 120
@@ -33,8 +38,12 @@ func main() {
 		}
 		rate = n
 	}
+	if commit == "" {
+		commit = os.Getenv("RAILWAY_GIT_COMMIT_SHA")
+	}
 	h, err := web.Handler(web.Config{
 		Version:       version,
+		Commit:        commit,
 		BaseURL:       os.Getenv("ASK_PUBLIC_URL"),
 		RatePerMinute: rate,
 		Logger:        logger,
@@ -63,7 +72,7 @@ func main() {
 		defer cancel()
 		_ = srv.Shutdown(shutdown)
 	}()
-	logger.Printf("ask me %s hört auf :%s", version, port)
+	logger.Printf("ask me %s (Commit %s) hört auf :%s", version, commit, port)
 	if err := srv.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
 		logger.Fatal(err)
 	}
