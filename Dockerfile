@@ -5,7 +5,9 @@ COPY go.mod ./
 COPY cmd ./cmd
 COPY internal ./internal
 ARG VERSION=dev
-RUN CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X main.version=${VERSION}" -o /askme ./cmd/askme
+# Railway reicht den Commit als Build-Argument herein; /healthz und die Seiten zeigen ihn.
+ARG RAILWAY_GIT_COMMIT_SHA=
+RUN CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X main.version=${VERSION} -X main.commit=${RAILWAY_GIT_COMMIT_SHA}" -o /askme ./cmd/askme
 
 FROM gcr.io/distroless/static-debian12:nonroot
 COPY --from=build /askme /askme

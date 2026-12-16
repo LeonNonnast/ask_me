@@ -27,6 +27,8 @@ const pageCSP = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsa
 // Config sind die Einstellungen des Dienstes.
 type Config struct {
 	Version string
+	// Commit ist der Git-Commit des Builds; leer, wenn unbekannt.
+	Commit string
 	// BaseURL ist die öffentliche Adresse ohne „/“ am Ende; leer: aus der Anfrage.
 	BaseURL string
 	// RatePerMinute begrenzt Anfragen an /mcp je IP-Adresse (0: aus).
@@ -45,12 +47,12 @@ func Handler(cfg Config) (http.Handler, error) {
 	if err != nil {
 		return nil, err
 	}
-	st, err := newSite(cfg.Version, strings.TrimRight(cfg.BaseURL, "/"), exampleFrag)
+	st, err := newSite(cfg.Version, cfg.Commit, strings.TrimRight(cfg.BaseURL, "/"), exampleFrag)
 	if err != nil {
 		return nil, err
 	}
 
-	srv := &mcp.Server{Name: "ask-me", Version: cfg.Version, BaseURL: cfg.BaseURL}
+	srv := &mcp.Server{Name: "ask-me", Version: mcp.VersionWithCommit(cfg.Version, cfg.Commit), BaseURL: cfg.BaseURL}
 	var mcpHandler http.Handler = srv
 	if cfg.RatePerMinute > 0 {
 		mcpHandler = newLimiter(cfg.RatePerMinute, time.Minute).wrap(mcpHandler)
@@ -71,7 +73,11 @@ func Handler(cfg Config) (http.Handler, error) {
 	})
 	mux.HandleFunc("/healthz", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
-		_, _ = w.Write([]byte("ok\n"))
+		commit := cfg.Commit
+		if commit == "" {
+			commit = "unbekannt"
+		}
+		_, _ = w.Write([]byte("ok\nversion " + cfg.Version + "\ncommit " + commit + "\nsource " + Repo + "\n"))
 	})
 	st.register(mux)
 	return logged(cfg.Logger, secure(mux)), nil

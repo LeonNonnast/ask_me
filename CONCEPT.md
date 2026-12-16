@@ -7,9 +7,9 @@ Agenten stellen offene Fragen als Fließtext: eine Liste von Punkten, ohne Hinte
 Ein MCP-Connector mit einem Werkzeug: Der Agent schickt einen Fragebogen (`leno.ask/1`), der Mensch beantwortet ihn in einem Wizard – eine Frage je Seite, Hintergrund hinter „?“, Übersicht vor dem Absenden –, und der Agent bekommt die Antworten in fester Form (`leno.ask.answers/1`) zurück.
 
 ## Haltung
-- **Der Server ist eine reine Funktion.** Er prüft den Fragebogen und liefert eine statische Seite. Er speichert nichts, kennt keine Konten und sieht die Antworten nicht.
+- **Der Server ist eine reine Funktion.** Er prüft den Fragebogen und liefert eine statische Seite. Er speichert nichts und kennt keine Konten. Die Fragen sieht er zur Prüfung im Klartext; die Antworten erreichen ihn nie, kein Werkzeug nimmt sie an.
 - **Die Antworten laufen über den Client.** In der MCP App schickt das Formular sie per `ui/message` in den Chat; über den Link kopiert der Mensch sie selbst und sieht dabei, was er weitergibt.
-- **Offener Code.** Nur so ist „wir sehen nichts“ prüfbar.
+- **Offener Code, ehrliche Grenzen.** Offener Code und der genannte Live-Commit machen „wir sehen keine Antworten“ prüfbar, aber nicht beweisbar: Seite und Sicherheitsregeln liefert der Betreiber aus. Zero Knowledge ist ask me nicht; wer auch die Fragen nicht teilen will, betreibt es selbst.
 - **Ruhe statt Dashboard.** Die Oberfläche lenkt nicht ab; sie hilft beim Entscheiden.
 
 ## Wege

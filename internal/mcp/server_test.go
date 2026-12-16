@@ -92,7 +92,7 @@ func TestToolsAndResource(t *testing.T) {
 			t.Errorf("%s: title und readOnlyHint fehlen", tm["name"])
 		}
 	}
-	if strings.Join(names, ",") != "ask,ask_schema,ask_check,ask_check_answers" {
+	if strings.Join(names, ",") != "ask,ask_schema,ask_check" {
 		t.Errorf("Werkzeuge: %v", names)
 	}
 	_, r = post(t, s, "", `{"jsonrpc":"2.0","id":1,"method":"resources/read","params":{"uri":"ui://ask-me/wizard.html"}}`)
@@ -142,33 +142,33 @@ func TestAskDelivery(t *testing.T) {
 	}
 }
 
-func TestCheckAnswers(t *testing.T) {
+// TestNoAnswersToServer sichert ab, dass kein Werkzeug Antworten annimmt:
+// Antworten prüft die Seite, sie erreichen den Server nie.
+func TestNoAnswersToServer(t *testing.T) {
 	s := &Server{}
-	answers := map[string]any{"schema": ask.AnswersSchema, "title": "x", "status": "submitted", "answers": map[string]any{
-		"format":        map[string]any{"value": "kultur", "note": ""},
-		"aktivitaeten":  map[string]any{"value": nil},
-		"budget":        map[string]any{"value": map[string]any{"from": 40, "to": 120}},
-		"zufriedenheit": map[string]any{"value": nil},
-		"uebernachtung": map[string]any{"value": nil},
-		"no_gos":        map[string]any{"value": nil},
-	}}
-	j, _ := json.MarshalIndent(answers, "", "  ")
-	pasted := "ask me · Antworten · Prüfsumme 0\nAntworten auf …\n\n1. Frage\n   → Antwort\n\n```json\n" + string(j) + "\n```\n"
-	for _, a := range []any{answers, pasted} {
-		b, _ := json.Marshal(map[string]any{"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": map[string]any{
-			"name": "ask_check_answers", "arguments": map[string]any{"questionnaire": example(), "answers": a}}})
-		_, r := post(t, s, "", string(b))
-		if r.Result["isError"] == true || !strings.Contains(text(r), `"label": "40–120 €"`) {
-			t.Errorf("%T: %s", a, text(r))
+	b, _ := json.Marshal(map[string]any{"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": map[string]any{
+		"name": "ask_check_answers", "arguments": map[string]any{"questionnaire": example(), "answers": map[string]any{}}}})
+	_, r := post(t, s, "", string(b))
+	if r.Error == nil || r.Error.Code != codeInvalidParams {
+		t.Errorf("ask_check_answers darf es nicht mehr geben: %+v", r)
+	}
+	_, r = post(t, s, "", `{"jsonrpc":"2.0","id":1,"method":"tools/list"}`)
+	for _, tv := range r.Result["tools"].([]any) {
+		props := tv.(map[string]any)["inputSchema"].(map[string]any)["properties"].(map[string]any)
+		if _, ok := props["answers"]; ok {
+			t.Errorf("%s nimmt Antworten an", tv.(map[string]any)["name"])
 		}
 	}
-	delete(answers["answers"].(map[string]any), "budget")
-	b, _ := json.Marshal(map[string]any{"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": map[string]any{
-		"name": "ask_check_answers", "arguments": map[string]any{"questionnaire": example(), "answers": answers}}})
-	_, r := post(t, s, "", string(b))
-	if r.Result["isError"] != true || !strings.Contains(text(r), "budget fehlt") {
-		t.Errorf("fehlende Pflichtantwort: %s", text(r))
+	form, _ := ask.Parse(mustJSON(example()))
+	r = callAsk(t, s, "plain.x", map[string]any{"questionnaire": example(), "delivery": "link"})
+	if !strings.Contains(text(r), form.Checksum()) || strings.Contains(text(r), "ask_check_answers") {
+		t.Errorf("Link-Weg nennt die Prüfsumme nicht: %s", text(r))
 	}
+}
+
+func mustJSON(v any) []byte {
+	b, _ := json.Marshal(v)
+	return b
 }
 
 func TestHTTP(t *testing.T) {

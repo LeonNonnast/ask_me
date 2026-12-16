@@ -62,6 +62,7 @@ var pages = []page{
 type siteData struct {
 	Title, Description, Path string
 	Base, MCP, Repo, Version string
+	Commit, CommitURL        string
 	Operator, Email          string
 	Example                  template.URL
 	ExampleJSON              string
@@ -71,12 +72,13 @@ type site struct {
 	html    map[string]*template.Template
 	text    map[string]*texttemplate.Template
 	version string
+	commit  string
 	base    string // fest eingestellt; leer: aus der Anfrage
 	example template.URL
 }
 
-func newSite(version, base, exampleFrag string) (*site, error) {
-	s := &site{html: map[string]*template.Template{}, text: map[string]*texttemplate.Template{}, version: version, base: base,
+func newSite(version, commit, base, exampleFrag string) (*site, error) {
+	s := &site{html: map[string]*template.Template{}, text: map[string]*texttemplate.Template{}, version: version, commit: commit, base: base,
 		example: template.URL("/ask#" + exampleFrag)}
 	for _, p := range pages {
 		t, err := template.ParseFS(siteFS, "site/layout.html", "site/"+p.file)
@@ -103,6 +105,7 @@ func (s *site) data(r *http.Request, p page) siteData {
 	return siteData{
 		Title: p.title, Description: p.description, Path: p.path,
 		Base: base, MCP: base + "/mcp", Repo: Repo, Version: s.version,
+		Commit: shortCommit(s.commit), CommitURL: commitURL(s.commit),
 		Operator: Operator, Email: Email,
 		Example: s.example, ExampleJSON: string(ask.Example()),
 	}
@@ -195,4 +198,20 @@ func (s *site) notFound(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Security-Policy", sitePageCSP)
 	w.WriteHeader(http.StatusNotFound)
 	_, _ = w.Write([]byte(`<!doctype html><html lang="de"><meta charset="utf-8"><title>Nicht gefunden – ask me</title><body style="font:17px/1.6 system-ui,sans-serif;max-width:640px;margin:15vh auto;padding:0 20px;background:#f7f5f0;color:#2b2a27"><h1 style="font-weight:500">Diese Seite gibt es nicht.</h1><p><a href="/">Zur Startseite</a></p>`))
+}
+
+// shortCommit kürzt einen Commit auf 12 Zeichen.
+func shortCommit(c string) string {
+	if len(c) > 12 {
+		return c[:12]
+	}
+	return c
+}
+
+// commitURL zeigt den Code genau des Commits, der live läuft.
+func commitURL(c string) string {
+	if c == "" {
+		return ""
+	}
+	return Repo + "/tree/" + c
 }

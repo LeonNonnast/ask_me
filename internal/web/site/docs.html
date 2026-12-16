@@ -35,10 +35,9 @@
 <tr><td><code>ask</code></td><td>Fragebogen prüfen und zeigen. <code>delivery</code>: <code>auto</code> (Standard), <code>app</code> oder <code>link</code>.</td></tr>
 <tr><td><code>ask_schema</code></td><td>Aufbau von Fragebogen und Antworten mit vollständigem Beispiel.</td></tr>
 <tr><td><code>ask_check</code></td><td>Fragebogen nur prüfen.</td></tr>
-<tr><td><code>ask_check_answers</code></td><td>Eingefügte Antworten gegen den Fragebogen prüfen und mit den Beschriftungen ordnen.</td></tr>
 </tbody>
 </table>
-<p class="small">Alle Werkzeuge sind nur lesend (<code>readOnlyHint</code>) und ändern nichts außerhalb des Chats.</p>
+<p class="small">Alle Werkzeuge sind nur lesend (<code>readOnlyHint</code>) und ändern nichts außerhalb des Chats. Keines nimmt Antworten an: Die Seite prüft sie selbst, und der Antwortblock nennt die Prüfsumme des Fragebogens, die auch <code>ask</code> zurückgibt.</p>
 
 <h2 id="fragebogen">4. Aufbau eines Fragebogens</h2>
 <p>Ein Fragebogen ist JSON nach <code>leno.ask/1</code>: Titel, Einleitung, Glossar und Schritte mit Fragen. Jede Frage braucht <code>context.why</code>. Die vollständige Beschreibung liefert <code>ask_schema</code>; als Text: <a href="/schema.md">/schema.md</a>.</p>
@@ -86,6 +85,7 @@
 <pre><code>git clone {{.Repo}}
 cd ask_me &amp;&amp; go run ./cmd/askme     # http://localhost:8080</code></pre>
 <p>Umgebung: <code>PORT</code>, <code>ASK_PUBLIC_URL</code>, <code>ASK_RATE_PER_MINUTE</code>. Ein Dockerfile liegt bei.</p>
+<p>Lokal in Claude Code verbinden: <code>claude mcp add --transport http ask-me http://localhost:8080/mcp</code>. So kommen auch die Fragen bei keinem fremden Server an, nur bei deinem Sprachmodell. Connectors in claude.ai brauchen dagegen eine öffentliche Adresse.</p>
 
 <h2 id="faq">8. Häufige Fragen</h2>
 <details><summary>Es erscheint kein Formular im Chat.</summary><p>Dein Client zeigt vermutlich keine MCP Apps. Sag dem Agenten „gib mir den Link“; er ruft <code>ask</code> dann mit <code>delivery: "link"</code> auf.</p></details>

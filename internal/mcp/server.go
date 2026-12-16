@@ -259,7 +259,19 @@ func icons(base string) []map[string]any {
 	}
 }
 
-const instructions = `ask me zeigt dem Menschen einen Fragebogen (leno.ask/1) als Wizard: eine Frage je Seite, Kontext hinter „?“, Übersicht vor dem Absenden. Nutze es, wenn du mehr als drei Fragen hast, Freitext neben Auswahl brauchst, Fragen von früheren Antworten abhängen oder der Mensch zum Entscheiden Hintergrund braucht. Schema: Werkzeug ask_schema. Die Antworten kommen als nächste Nachricht des Menschen (leno.ask.answers/1). Der Server speichert weder Fragen noch Antworten.`
+const instructions = `ask me zeigt dem Menschen einen Fragebogen (leno.ask/1) als Wizard: eine Frage je Seite, Kontext hinter „?“, Übersicht vor dem Absenden. Nutze es, wenn du mehr als drei Fragen hast, Freitext neben Auswahl brauchst, Fragen von früheren Antworten abhängen oder der Mensch zum Entscheiden Hintergrund braucht. Schema: Werkzeug ask_schema. Die Antworten kommen als nächste Nachricht des Menschen (leno.ask.answers/1). Der Server speichert weder Fragen noch Antworten; er sieht die Fragen zur Prüfung, die Antworten nie. Schreib keine Geheimnisse in Fragebögen.`
+
+// VersionWithCommit hängt den Commit als Build-Angabe an (z. B.
+// dev+827b1ff3b82a), damit Clients sehen, welcher Code live läuft.
+func VersionWithCommit(version, commit string) string {
+	if commit == "" {
+		return version
+	}
+	if len(commit) > 12 {
+		commit = commit[:12]
+	}
+	return version + "+" + commit
+}
 
 // newSession erzeugt die Kennung mit der Fähigkeit des Clients: app.<zufall> oder plain.<zufall>.
 func newSession(ui uiSupport) string {
