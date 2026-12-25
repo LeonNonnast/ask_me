@@ -8,7 +8,7 @@ taskflow_ref:
 tasks:
   - id: T1
     title: Domain-Nachweis, Widget-Domain, Test der Werkzeug-Angaben, Seiten für Nutzungsbedingungen und Support
-    duties: [code, test, docs]
+    duties: [test, docs]
     covers: [AC-10, AC-11, AC-12]
     status: done
 ---

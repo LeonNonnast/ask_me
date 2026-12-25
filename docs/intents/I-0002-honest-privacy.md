@@ -8,9 +8,9 @@ taskflow_ref:
 tasks:
   - id: T1
     title: ask_check_answers entfernen, Prüfsumme im Link-Weg nennen, Live-Commit in /healthz, serverInfo und Fußzeile, Wording auf Seiten, README und Konzept
-    duties: [code, test, docs]
+    duties: [test, docs]
     covers: [AC-04, AC-07, AC-08, AC-09]
-    status: review
+    status: in_progress
 ---
 
 ## Bezug und Änderung

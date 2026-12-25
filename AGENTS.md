@@ -2,7 +2,7 @@
 
 ## Einstieg
 
-ask me ist ein öffentlicher, zustandsloser MCP-Connector: Ein Agent schickt einen Fragebogen (`leno.ask/1`), der Mensch beantwortet ihn in einem ruhigen Wizard, die Antworten (`leno.ask.answers/1`) kommen über den Client zurück in den Chat. Vision und Grenzen: [CONCEPT.md](CONCEPT.md). Herkunft: `leno ask` aus `leno_plugin` (cli/internal/ask), dort ADR-0009 und F-0018.
+ask me ist ein öffentlicher, zustandsloser MCP-Connector: Ein Agent schickt einen Fragebogen (`leno.ask/1`), der Mensch beantwortet ihn in einem ruhigen Wizard, die Antworten (`leno.ask.answers/1`) kommen über den Client zurück in den Chat. Vision und Grenzen: [CONCEPT.md](CONCEPT.md), Leitideen und Entscheidungen: [ARCHITECTURE.md](ARCHITECTURE.md). Herkunft: `leno ask` aus `leno_plugin` (cli/internal/ask), dort ADR-0009 und F-0018.
 
 ## Struktur
 
@@ -27,11 +27,7 @@ ask me ist ein öffentlicher, zustandsloser MCP-Connector: Ein Agent schickt ein
 
 ## Prüfen
 
-```bash
-test -z "$(gofmt -l .)" && go vet ./... && go test ./...
-```
-
-Das führt der CI-Workflow [ci.yml](.github/workflows/ci.yml) aus. Lokal starten: `go run ./cmd/askme`, dann `http://localhost:8080/`.
+Befehle zum Prüfen: [README, „Entwickeln“](README.md#entwickeln); der CI-Workflow [ci.yml](.github/workflows/ci.yml) führt sie aus. Lokal starten: [README, „Selbst betreiben“](README.md#selbst-betreiben).
 
 ## Git
 
