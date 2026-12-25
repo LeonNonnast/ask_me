@@ -1,6 +1,7 @@
 package web
 
 import (
+	"log"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -111,6 +112,18 @@ func TestOpenAIChallenge(t *testing.T) {
 		if tc.code == 200 && (w.Body.String() != tc.body || w.Header().Get("Content-Type") != "text/plain; charset=utf-8") {
 			t.Errorf("%q: %q %q", tc.token, w.Body.String(), w.Header().Get("Content-Type"))
 		}
+	}
+}
+
+func TestLogEscapesPath(t *testing.T) {
+	var b strings.Builder
+	h, err := Handler(Config{Version: "test", Logger: log.New(&b, "", 0)})
+	if err != nil {
+		t.Fatal(err)
+	}
+	h.ServeHTTP(httptest.NewRecorder(), httptest.NewRequest(http.MethodGet, "https://ask.example/a%0Agefälscht", nil))
+	if strings.Count(b.String(), "\n") != 1 {
+		t.Errorf("Pfad nicht maskiert: %q", b.String())
 	}
 }
 
