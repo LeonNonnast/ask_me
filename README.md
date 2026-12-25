@@ -2,7 +2,7 @@
 
 Ein offener MCP-Connector, mit dem dein Agent dir Fragen in Ruhe stellt: eine Frage je Seite, Hintergrund hinter „?“, Übersicht vor dem Absenden. Die Antworten landen als Nachricht im Chat. Der Server speichert nichts, kennt keine Konten, und die Antworten erreichen ihn nie. Die Fragen sieht er kurz zur Prüfung; wer auch das nicht will, betreibt ask me selbst ([was wir sehen und was nicht](https://ask.nonnast.dev/vertrauen)).
 
-Gehostet: https://ask.nonnast.dev · Konzept: [CONCEPT.md](CONCEPT.md) · Entscheidungen: [docs/adr](docs/adr)
+Gehostet: https://ask.nonnast.dev · Konzept: [CONCEPT.md](CONCEPT.md) · Architektur: [ARCHITECTURE.md](ARCHITECTURE.md) · Entscheidungen: [docs/adr](docs/adr)
 
 ## Einrichten in Claude
 

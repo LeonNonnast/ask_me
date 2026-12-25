@@ -10,7 +10,7 @@ Als jemand, dem ein Agent in Claude Fragen stellt, beantworte ich sie in einem r
 - MCP-Server unter `/mcp` (Streamable HTTP, zustandslos, ohne Anmeldung) mit `ask`, `ask_schema`, `ask_check` ([ADR-0001](../adr/ADR-0001-stateless-transport.md)); kein Werkzeug nimmt Antworten an ([ADR-0003](../adr/ADR-0003-answers-never-reach-server.md)).
 - Schema `leno.ask/1` mit den Arten aus leno_plugin und `range` ([ADR-0002](../adr/ADR-0002-range-kind.md)); „Andere Antwort“ und Notiz je Frage.
 - Weg A: MCP App im Chat, Antworten per `ui/message`. Weg D: Link `/ask#…`, Antworten zum Kopieren.
-- Ruhiges Design (Papierweiß, Tinte, Graphit, Serifen für Fragen), hell und dunkel nach Client bzw. System.
+- Ruhiges Design (Papierweiß, Tinte, Graphit, eine serifenlose Schrift, Geist), hell und dunkel nach Client bzw. System.
 
 Nicht dazu: Speichern, Konten, mehrere Personen, Briefkasten (Weg E), Elicitation (Weg C).
 

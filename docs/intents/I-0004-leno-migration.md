@@ -2,7 +2,7 @@
 id: I-0004
 type: docs
 title: 'Dokumente auf die Leno-Struktur bringen'
-status: in_progress
+status: review
 tasks:
   - id: T1
     title: CONCEPT auf das Leno-Schema bringen, Leitideen und Entscheidungsverweise in ARCHITECTURE.md
@@ -13,7 +13,7 @@ tasks:
     title: Prüfmeldungen der Intents beheben, doppelte und veraltete Angaben in README, AGENTS und F-0001 bereinigen
     duties: [docs:docs/features/*.md]
     covers: []
-    status: open
+    status: done
 ---
 
 ## Bezug und Änderung
