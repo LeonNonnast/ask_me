@@ -34,6 +34,9 @@ type Config struct {
 	// RatePerMinute begrenzt Anfragen an /mcp je IP-Adresse (0: aus).
 	RatePerMinute int
 	Logger        *log.Logger
+	// OpenAIChallenge ist das Token aus dem OpenAI-Dashboard für den
+	// Domain-Nachweis; leer: die Adresse antwortet 404.
+	OpenAIChallenge string
 }
 
 // Handler baut den HTTP-Handler.
@@ -80,6 +83,17 @@ func Handler(cfg Config) (http.Handler, error) {
 		_, _ = w.Write([]byte("ok\nversion " + cfg.Version + "\ncommit " + commit + "\nsource " + Repo + "\n"))
 	})
 	st.register(mux)
+	if token := strings.TrimSpace(cfg.OpenAIChallenge); token != "" {
+		mux.HandleFunc("/.well-known/openai-apps-challenge", func(w http.ResponseWriter, r *http.Request) {
+			if r.Method != http.MethodGet && r.Method != http.MethodHead {
+				http.Error(w, "Nur GET.", http.StatusMethodNotAllowed)
+				return
+			}
+			w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+			w.Header().Set("Cache-Control", "no-store")
+			_, _ = w.Write([]byte(token))
+		})
+	}
 	return logged(cfg.Logger, secure(mux)), nil
 }
 

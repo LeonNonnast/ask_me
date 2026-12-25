@@ -40,7 +40,7 @@ go run ./cmd/askme              # http://localhost:8080
 docker build -t askme . && docker run -p 8080:8080 askme
 ```
 
-Umgebung: `PORT` (8080), `RAILWAY_GIT_COMMIT_SHA` (Commit für `/healthz`, falls nicht per `-X main.commit=…` eingebaut), `ASK_PUBLIC_URL` (öffentliche Adresse für Links, sonst aus der Anfrage), `ASK_RATE_PER_MINUTE` (Anfragen je IP an `/mcp`, Standard 120, `0` aus). Nur Go-Standardbibliothek; keine Datenbank.
+Umgebung: `PORT` (8080), `RAILWAY_GIT_COMMIT_SHA` (Commit für `/healthz`, falls nicht per `-X main.commit=…` eingebaut), `ASK_PUBLIC_URL` (öffentliche Adresse für Links, sonst aus der Anfrage), `ASK_RATE_PER_MINUTE` (Anfragen je IP an `/mcp`, Standard 120, `0` aus), `ASK_OPENAI_APPS_CHALLENGE` (Token aus dem OpenAI-Dashboard für `/.well-known/openai-apps-challenge`; leer: 404). Nur Go-Standardbibliothek; keine Datenbank.
 
 ## Entwickeln
 

@@ -4,7 +4,8 @@
 // Umgebung: PORT (Standard 8080), ASK_PUBLIC_URL (öffentliche Adresse, sonst
 // aus der Anfrage), ASK_RATE_PER_MINUTE (Anfragen je IP und Minute an /mcp,
 // Standard 120, 0 schaltet ab), RAILWAY_GIT_COMMIT_SHA (Commit des Builds,
-// falls nicht beim Bauen eingetragen).
+// falls nicht beim Bauen eingetragen), ASK_OPENAI_APPS_CHALLENGE (Token für
+// den Domain-Nachweis von OpenAI; leer: 404).
 package main
 
 import (
@@ -47,6 +48,8 @@ func main() {
 		BaseURL:       os.Getenv("ASK_PUBLIC_URL"),
 		RatePerMinute: rate,
 		Logger:        logger,
+
+		OpenAIChallenge: os.Getenv("ASK_OPENAI_APPS_CHALLENGE"),
 	})
 	if err != nil {
 		logger.Fatal(err)

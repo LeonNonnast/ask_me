@@ -171,6 +171,36 @@ func mustJSON(v any) []byte {
 	return b
 }
 
+// TestAnnotations prüft die ausgegebene tools/list: jedes Werkzeug sendet die
+// drei Sicherheitsangaben ausdrücklich als Wahrheitswert.
+func TestAnnotations(t *testing.T) {
+	_, r := post(t, &Server{}, "", `{"jsonrpc":"2.0","id":1,"method":"tools/list"}`)
+	want := map[string]bool{"readOnlyHint": true, "destructiveHint": false, "openWorldHint": false}
+	list := r.Result["tools"].([]any)
+	if len(list) == 0 {
+		t.Fatal("keine Werkzeuge")
+	}
+	for _, tv := range list {
+		tm := tv.(map[string]any)
+		ann := tm["annotations"].(map[string]any)
+		for k, v := range want {
+			if got, ok := ann[k].(bool); !ok || got != v {
+				t.Errorf("%s: %s = %v, erwartet %v", tm["name"], k, ann[k], v)
+			}
+		}
+	}
+}
+
+func TestWidgetDomain(t *testing.T) {
+	s := &Server{BaseURL: "https://ask.example/"}
+	for _, m := range []string{`"method":"resources/list"`, `"method":"resources/read","params":{"uri":"ui://ask-me/wizard.html"}`} {
+		w, _ := post(t, s, "", `{"jsonrpc":"2.0","id":1,`+m+`}`)
+		if !strings.Contains(w.Body.String(), `"openai/widgetDomain":"https://ask.example"`) {
+			t.Errorf("%s: Widget-Domain fehlt", m)
+		}
+	}
+}
+
 func TestHTTP(t *testing.T) {
 	s := &Server{}
 	for _, m := range []string{http.MethodGet, http.MethodDelete} {

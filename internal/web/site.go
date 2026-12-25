@@ -12,7 +12,7 @@ import (
 )
 
 // Öffentliche Seiten nach dem Vorbild von taskflow-hub: Start, Doku,
-// Vertrauen, Impressum, Datenschutz, dazu Texte für Agenten (/start.md,
+// Vertrauen, Support, Impressum, Datenschutz, Nutzungsbedingungen, dazu Texte für Agenten (/start.md,
 // /llms.txt). Alles wird je Anfrage aus eingebetteten Vorlagen erzeugt,
 // ohne fremde Inhalte; Skript nur auf der Startseite, von hier.
 
@@ -57,6 +57,8 @@ var pages = []page{
 	{"/vertrauen", "vertrauen.html", "Vertrauen und Sicherheit – ask me", "Was ask me sieht und was nicht, und wie das technisch sichergestellt ist."},
 	{"/impressum", "impressum.html", "Impressum – ask me", "Impressum von ask me."},
 	{"/datenschutz", "datenschutz.html", "Datenschutz – ask me", "Datenschutzerklärung von ask me."},
+	{"/nutzungsbedingungen", "nutzungsbedingungen.html", "Nutzungsbedingungen – ask me", "Nutzungsbedingungen von ask me."},
+	{"/support", "support.html", "Support – ask me", "Hilfe und Kontakt zu ask me."},
 }
 
 type siteData struct {
@@ -138,7 +140,7 @@ func (s *site) register(mux *http.ServeMux) {
 		mux.HandleFunc(p.path, handler)
 	}
 	// alte und englische Adressen
-	for from, to := range map[string]string{"/privacy": "/datenschutz", "/imprint": "/impressum", "/trust": "/vertrauen", "/sicherheit": "/vertrauen", "/help": "/docs", "/hilfe": "/docs"} {
+	for from, to := range map[string]string{"/privacy": "/datenschutz", "/terms": "/nutzungsbedingungen", "/imprint": "/impressum", "/trust": "/vertrauen", "/sicherheit": "/vertrauen", "/help": "/docs", "/hilfe": "/docs"} {
 		to := to
 		mux.HandleFunc(from, func(w http.ResponseWriter, r *http.Request) { http.Redirect(w, r, to, http.StatusMovedPermanently) })
 	}

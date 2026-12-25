@@ -24,6 +24,9 @@ Nicht dazu: Speichern, Konten, mehrere Personen, Briefkasten (Weg E), Elicitatio
 - AC-07: Der Server speichert nichts und protokolliert nur Methode, Pfad, Status und Dauer.
 - AC-08: Kein Werkzeug nimmt Antworten an; `tools/call` mit `ask_check_answers` ist ein Fehler.
 - AC-09: `/healthz`, `serverInfo.version` und die Fußzeile der Seiten nennen den Commit, der live läuft.
+- AC-10: Jedes Werkzeug sendet `readOnlyHint`, `destructiveHint` und `openWorldHint` ausdrücklich; die Oberfläche nennt ihre Widget-Domain (`openai/widgetDomain`).
+- AC-11: `/.well-known/openai-apps-challenge` liefert den Wert von `ASK_OPENAI_APPS_CHALLENGE` als Klartext, ohne Wert 404.
+- AC-12: Datenschutz, Nutzungsbedingungen und Support sind öffentlich erreichbar und in der Fußzeile verlinkt.
 
 ## Grenzfälle und Fehlerfälle
 | Situation | Erwartetes Verhalten |
@@ -35,5 +38,5 @@ Nicht dazu: Speichern, Konten, mehrere Personen, Briefkasten (Weg E), Elicitatio
 | Viele Anfragen von einer Adresse | 429 nach dem Ratenlimit (Standard 120 je Minute) |
 
 ## Verweise und offene Fachfragen
-- Intent: [I-0001](../intents/I-0001-connector.md).
+- Intents: [I-0001](../intents/I-0001-connector.md), [I-0003](../intents/I-0003-chatgpt-plugin.md).
 - Offen: wie Claude `ui/message` beim ersten Mal bestätigen lässt; ob `ui/update-model-context` unterstützt wird; Einreichung im Claude-Directory (Screenshots, Icon).
