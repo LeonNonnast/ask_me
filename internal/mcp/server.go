@@ -190,11 +190,11 @@ func (s *Server) dispatch(c *call, method string, params json.RawMessage) (any, 
 	case "tools/call":
 		return s.callTool(c, params)
 	case "resources/list":
-		return map[string]any{"resources": []any{resourceEntry()}}, nil
+		return map[string]any{"resources": []any{resourceEntry(c.baseURL)}}, nil
 	case "resources/templates/list":
 		return map[string]any{"resourceTemplates": []any{}}, nil
 	case "resources/read":
-		return readResource(params)
+		return readResource(c.baseURL, params)
 	case "prompts/list":
 		return map[string]any{"prompts": []any{}}, nil
 	case "logging/setLevel":

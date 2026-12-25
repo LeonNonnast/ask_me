@@ -1,6 +1,7 @@
 package web
 
 import (
+	"log"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -26,7 +27,7 @@ func TestRoutes(t *testing.T) {
 	if w.Code != 200 || !strings.Contains(w.Body.String(), "https://ask.example/mcp") || !strings.Contains(w.Body.String(), "/ask#v1.") {
 		t.Errorf("/: %d", w.Code)
 	}
-	for _, p := range []string{"/docs", "/vertrauen", "/impressum", "/datenschutz", "/healthz", "/start.md", "/llms.txt", "/robots.txt", "/schema.md", "/static/wizard.png", "/static/story.js", "/static/vendor/gsap.min.js", "/static/vendor/ScrollTrigger.min.js", "/static/fonts/geist.woff2", "/static/fonts/geist-italic.woff2"} {
+	for _, p := range []string{"/docs", "/vertrauen", "/impressum", "/datenschutz", "/nutzungsbedingungen", "/support", "/healthz", "/start.md", "/llms.txt", "/robots.txt", "/schema.md", "/static/wizard.png", "/static/story.js", "/static/vendor/gsap.min.js", "/static/vendor/ScrollTrigger.min.js", "/static/fonts/geist.woff2", "/static/fonts/geist-italic.woff2"} {
 		if w := get(p); w.Code != 200 {
 			t.Errorf("%s: %d", p, w.Code)
 		}
@@ -44,7 +45,7 @@ func TestRoutes(t *testing.T) {
 	if w := get("/privacy"); w.Code != http.StatusMovedPermanently || w.Header().Get("Location") != "/datenschutz" {
 		t.Errorf("/privacy: %d %s", w.Code, w.Header().Get("Location"))
 	}
-	for _, p := range []string{"/", "/docs", "/vertrauen", "/impressum", "/datenschutz"} {
+	for _, p := range []string{"/", "/docs", "/vertrauen", "/impressum", "/datenschutz", "/nutzungsbedingungen", "/support"} {
 		w := get(p)
 		body := w.Body.String()
 		for _, want := range []string{"/impressum", "/datenschutz", Repo} {
@@ -90,6 +91,39 @@ func TestRoutes(t *testing.T) {
 	}
 	if codes[1] != 200 || codes[2] != http.StatusTooManyRequests {
 		t.Errorf("Ratenlimit: %v", codes)
+	}
+}
+
+func TestOpenAIChallenge(t *testing.T) {
+	const path = "https://ask.example/.well-known/openai-apps-challenge"
+	for _, tc := range []struct {
+		token, body string
+		code        int
+	}{{"", "", 404}, {"  ", "", 404}, {"tok-123\n", "tok-123", 200}} {
+		h, err := Handler(Config{Version: "test", OpenAIChallenge: tc.token})
+		if err != nil {
+			t.Fatal(err)
+		}
+		w := httptest.NewRecorder()
+		h.ServeHTTP(w, httptest.NewRequest(http.MethodGet, path, nil))
+		if w.Code != tc.code {
+			t.Errorf("%q: %d", tc.token, w.Code)
+		}
+		if tc.code == 200 && (w.Body.String() != tc.body || w.Header().Get("Content-Type") != "text/plain; charset=utf-8") {
+			t.Errorf("%q: %q %q", tc.token, w.Body.String(), w.Header().Get("Content-Type"))
+		}
+	}
+}
+
+func TestLogEscapesPath(t *testing.T) {
+	var b strings.Builder
+	h, err := Handler(Config{Version: "test", Logger: log.New(&b, "", 0)})
+	if err != nil {
+		t.Fatal(err)
+	}
+	h.ServeHTTP(httptest.NewRecorder(), httptest.NewRequest(http.MethodGet, "https://ask.example/a%0Agefälscht", nil))
+	if strings.Count(b.String(), "\n") != 1 {
+		t.Errorf("Pfad nicht maskiert: %q", b.String())
 	}
 }
 

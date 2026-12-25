@@ -95,26 +95,29 @@ func tools() []any {
 	}
 }
 
-func resourceMeta() map[string]any {
-	return map[string]any{"ui": map[string]any{
+// resourceMeta beschreibt die Oberfläche. ChatGPT verlangt für die Einreichung
+// eine eigene Widget-Domain; das geschieht über den OpenAI-Schlüssel, weil
+// ui.domain je Client ein anderes Format hat.
+func resourceMeta(base string) map[string]any {
+	return map[string]any{"openai/widgetDomain": base, "ui": map[string]any{
 		// Keine Ausnahmen: Die Seite darf nicht ins Netz, auch nicht zu uns.
 		"csp":           map[string]any{"connectDomains": []string{}, "resourceDomains": []string{}},
 		"prefersBorder": false,
 	}}
 }
 
-func resourceEntry() map[string]any {
+func resourceEntry(base string) map[string]any {
 	return map[string]any{
 		"uri":         ResourceURI,
 		"name":        "wizard",
 		"title":       "Fragebogen-Wizard",
 		"description": "Zeigt einen Fragebogen leno.ask/1 Schritt für Schritt und schickt die Antworten in den Chat.",
 		"mimeType":    AppMIME,
-		"_meta":       resourceMeta(),
+		"_meta":       resourceMeta(base),
 	}
 }
 
-func readResource(params json.RawMessage) (any, *rpcError) {
+func readResource(base string, params json.RawMessage) (any, *rpcError) {
 	var p struct {
 		URI string `json:"uri"`
 	}
@@ -130,7 +133,7 @@ func readResource(params json.RawMessage) (any, *rpcError) {
 		"uri":      ResourceURI,
 		"mimeType": AppMIME,
 		"text":     string(page),
-		"_meta":    resourceMeta(),
+		"_meta":    resourceMeta(base),
 	}}}, nil
 }
 

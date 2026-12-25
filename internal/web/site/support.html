@@ -1,0 +1,21 @@
+{{define "content"}}
+<h1>Support</h1>
+<p class="lead">Hilfe zu ask me bekommst du per E-Mail an <a href="mailto:{{.Email}}">{{.Email}}</a>.</p>
+
+<h2>Kontakt</h2>
+<ul>
+<li>Fragen, Probleme, Datenschutzanfragen und Sicherheitslücken: <a href="mailto:{{.Email}}">{{.Email}}</a></li>
+<li>Fehler und Wünsche, öffentlich: <a href="{{.Repo}}/issues">{{.Repo}}/issues</a></li>
+</ul>
+<p>Schick bitte keine Fragebögen oder Antworten mit, die Vertrauliches enthalten.</p>
+
+<h2>Häufige Probleme</h2>
+<h3>Im Chat erscheint kein Formular</h3>
+<p>Bitte deinen Assistenten, <code>ask</code> mit <code>delivery: "link"</code> aufzurufen, und öffne den Link im Browser.</p>
+<h3>Die Seite meldet „Prüfsumme passt nicht“</h3>
+<p>Der Link wurde verändert oder abgeschnitten. Lass dir den Link noch einmal geben und kopiere ihn vollständig.</p>
+<h3>„Zu viele Anfragen“</h3>
+<p>Je Adresse sind die Anfragen pro Minute begrenzt. Versuch es nach einer Minute erneut.</p>
+
+<p>Einrichtung und Werkzeuge beschreibt die <a href="/docs">Doku</a>.</p>
+{{end}}
