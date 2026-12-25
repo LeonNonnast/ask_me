@@ -6,7 +6,7 @@
 - Die Seite hat keinen Netzzugriff, und nichts kommt von fremden Servern: Schriften und Skripte liefert ask me von der eigenen Adresse.
 
 ## Qualitätsziele
-- Prüfbarkeit der Aussagen zum Datenschutz: Offener Code und der genannte Live-Commit zeigen, was läuft; bewiesen ist es damit nicht.
+- Prüfbarkeit der Aussagen zum Datenschutz: Offener Code und der genannte Live-Commit machen „wir sehen keine Antworten“ prüfbar, aber nicht beweisbar: Seite und Sicherheitsregeln liefert der Betreiber aus.
 
 ## Entscheidungen
 - [ADR-0001](docs/adr/ADR-0001-stateless-transport.md) – Zustandsloser Connector, Rückweg über den Client

@@ -19,8 +19,8 @@ Der Agent schickt einen Fragebogen, der Mensch beantwortet ihn Schritt für Schr
 Gegenüber Fragen im Fließtext: Auswahl statt Erinnern, der Hintergrund steht bei der Frage, vor dem Absenden lässt sich alles prüfen, und die Antworten erreichen den Betreiber des Dienstes nie (Annahme, aus [F-0001](docs/features/F-0001-questionnaire-connector.md) zusammengefasst).
 
 ## Strategie
-- **Speichern nichts, kennen niemanden.** Fragebögen werden nicht aufbewahrt, es gibt keine Konten.
+- **Nichts speichern, niemanden kennen.** Fragebögen werden nicht aufbewahrt, es gibt keine Konten.
 - **Der Mensch gibt die Antworten selbst weiter.** Sie laufen über seinen Client und erreichen den Dienst nie.
-- **Offener Code, ehrliche Grenzen.** Offener Code und der genannte Live-Stand machen „wir sehen keine Antworten“ prüfbar, aber nicht beweisbar. Zero Knowledge ist ask me nicht; wer auch die Fragen nicht teilen will, betreibt es selbst.
+- **Offener Code, ehrliche Grenzen.** Offener Code und der genannte Live-Stand machen „wir sehen keine Antworten“ prüfbar, aber nicht beweisbar: Seite und Sicherheitsregeln liefert der Betreiber aus. Zero Knowledge ist ask me nicht; wer auch die Fragen nicht teilen will, betreibt es selbst.
 - **Ruhe statt Dashboard.** Die Oberfläche lenkt nicht ab; sie hilft beim Entscheiden.
 - **Nicht dazu:** Fragebögen speichern oder auswerten, Konten, Umfragen an viele Personen, Analyse.
